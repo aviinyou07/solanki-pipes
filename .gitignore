@@ -13,6 +13,7 @@ pnpm-debug.log*
 pids/
 *.pid
 data/sessions/
+data/enquiries.json
 
 # Build output
 dist/

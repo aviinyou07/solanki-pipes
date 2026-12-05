@@ -1,4 +1,5 @@
 <%- include('partials/header') %>
+<% const isHi = (typeof lang !== 'undefined' && lang === 'hi'); %>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +13,20 @@
         <!-- 1. HERO SECTION -->
         <!-- ========================================== -->
         <section
-            class="relative w-full bg-gradient-to-b from-[#e0f2fe]/60 via-[#f0f9ff]/40 to-white pt-10 pb-16 px-4 sm:px-8 lg:px-12 border-b border-sky-100/60">
+            class="relative w-full bg-gradient-to-b from-[#e0f2fe]/60 via-[#f0f9ff]/40 to-white pt-8 pb-16 px-4 sm:px-8 lg:px-12 border-b border-sky-100/60">
             <div class="max-w-7xl mx-auto">
+
+                <!-- Language Switcher & Farmer Direct Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span><%= isHi ? 'किसान हेल्पलाइन: 98128-77822 (सीधे फैक्ट्री से सप्लाई)' : 'Farmer Helpline: 98128-77822 · Direct-from-Factory Supply' %></span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1 shadow-xs">
+                        <a href="/sprinkler" class="px-3 py-1 rounded-lg text-xs font-bold transition <%= !isHi ? 'bg-[#0284c7] text-white' : 'text-slate-600 hover:text-slate-900' %>">English</a>
+                        <a href="/sprinkler/hi" class="px-3 py-1 rounded-lg text-xs font-bold transition <%= isHi ? 'bg-[#0284c7] text-white' : 'text-slate-600 hover:text-slate-900' %>">हिंदी</a>
+                    </div>
+                </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
@@ -23,8 +36,7 @@
                         <!-- Tag Header -->
                         <div class="flex items-center gap-2 mb-4">
                             <span class="text-xs font-black tracking-widest text-[#0284c7] uppercase">
-                                <%= (typeof product !=='undefined' && product && product.name) ? product.name
-                                    : 'SOLANKI SPRINKLER PIPES' %>
+                                <%= isHi ? 'सोलंकी स्प्रिंकलर पाइप' : ((typeof product !=='undefined' && product && product.name) ? product.name : 'SOLANKI SPRINKLER PIPES') %>
                             </span>
                             <span class="w-10 h-[2px] bg-[#0284c7]"></span>
                         </div>
@@ -32,20 +44,23 @@
                         <!-- Main Title -->
                         <h1
                             class="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-[#0f172a] leading-[1.12] mb-5">
-                            <% if (typeof product !=='undefined' && product && product.headline) { %>
+                            <% if (isHi) { %>
+                                क्विक-कपलर एचडीपीई स्प्रिंकलर पाइप <br>
+                                <span class="text-[#0369a1]">किसानों के लिए भरोसेमंद सिंचाई</span>
+                            <% } else if (typeof product !=='undefined' && product && product.headline) { %>
                                 <%= product.headline %>
-                                    <% } else { %>
-                                        Efficient Micro-Irrigation <br>
-                                        <span class="text-[#0369a1]">for Maximum Crop Yield</span>
-                                        <% } %>
+                            <% } else { %>
+                                Efficient Micro-Irrigation <br>
+                                <span class="text-[#0369a1]">for Maximum Crop Yield</span>
+                            <% } %>
                         </h1>
 
                         <!-- Subtitle -->
                         <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-8 max-w-xl">
-                            <%= (typeof product !=='undefined' && product && (product.heroSubtitle ||
-                                product.shortDescription)) ? (product.heroSubtitle || product.shortDescription)
-                                : 'Solanki HDPE Sprinkler Pipes conform strictly to IS 17425:2020 (CM/L-9100289109), Class 2 only (0.32 MPa at 30 °C), delivering high-efficiency irrigation and water savings for modern agriculture.'
-                                %>
+                            <%= isHi
+                                ? 'IS 17425:2020 (CM/L-9100289109) प्रमाणित क्विक-कपलर स्प्रिंकलर पाइप — बिना किसी औजार के हाथ से आसानी से जोड़ें और खेत में एक जगह से दूसरी जगह ले जाएं। 5 साल की गारंटी और सीधे फैक्ट्री से सप्लाई।'
+                                : ((typeof product !=='undefined' && product && (product.heroSubtitle || product.shortDescription)) ? (product.heroSubtitle || product.shortDescription) : 'Solanki HDPE Sprinkler Pipes conform strictly to IS 17425:2020 (CM/L-9100289109), Class 2 only (0.32 MPa at 30 °C), delivering high-efficiency irrigation and water savings for modern agriculture.')
+                            %>
                         </p>
 
                         <!-- Key Spec Metric Badges in 1 row -->
@@ -65,7 +80,7 @@
                                         <%= (typeof product !=='undefined' && product && product.standards) ?
                                             product.standards : 'IS 17425:2020' %>
                                     </div>
-                                    <div class="text-[9px] text-slate-500 font-medium">BIS Standard</div>
+                                    <div class="text-[9px] text-slate-500 font-medium"><%= isHi ? 'बीएसआई मानक' : 'BIS Standard' %></div>
                                 </div>
                             </div>
 
@@ -82,9 +97,9 @@
                                 <div class="leading-tight">
                                     <div class="text-[11px] font-extrabold text-slate-900">
                                         <%= (typeof product !=='undefined' && product && product.sizeRange) ?
-                                            product.sizeRange : '50 mm – 110 mm' %>
+                                            product.sizeRange : '40 mm – 200 mm OD' %>
                                     </div>
-                                    <div class="text-[9px] text-slate-500 font-medium">OD Range</div>
+                                    <div class="text-[9px] text-slate-500 font-medium"><%= isHi ? 'साइज रेंज' : 'OD Range' %></div>
                                 </div>
                             </div>
 
@@ -100,27 +115,31 @@
                                 </div>
                                 <div class="leading-tight">
                                     <div class="text-[11px] font-extrabold text-slate-900">
-                                        <%= (typeof product !=='undefined' && product && (product.badge ||
-                                            product.materialGrade)) ? (product.badge || product.materialGrade)
-                                            : 'Quick Coupler' %>
+                                        <%= isHi ? '5 साल गारंटी' : '5-Year Guarantee' %>
                                     </div>
-                                    <div class="text-[9px] text-slate-500 font-medium">Features</div>
+                                    <div class="text-[9px] text-slate-500 font-medium"><%= isHi ? 'फैक्ट्री से सीधा' : 'Factory Direct' %></div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- CTA Buttons -->
-                        <div class="flex flex-wrap items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-3.5">
+                            <a href="https://wa.me/919812877822?text=<%= encodeURIComponent(isHi ? 'नमस्ते, मुझे सोलंकी स्प्रिंकलर पाइप (IS 17425:2020) के रेट और जानकारी चाहिए।' : 'Hello, I would like pricing and details for Solanki Sprinkler Pipes (IS 17425:2020).') %>"
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm sm:text-base font-bold px-6 py-3.5 sm:py-4 rounded-xl shadow-lg shadow-emerald-600/25 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                <span><%= isHi ? 'किसान व्हाट्सएप: 98128-77822' : 'Farmer WhatsApp: 98128-77822' %></span>
+                            </a>
 
                             <a href="<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.catalogPdf) ? siteSettings.catalogPdf : '/images/Catalog Solanki Pipes.pdf' %>"
                                 download
-                                class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white text-sm sm:text-base font-bold px-7 py-3.5 sm:py-4 rounded-xl shadow-lg shadow-sky-600/30 hover:shadow-sky-600/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 group">
+                                class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white text-sm sm:text-base font-bold px-6 py-3.5 sm:py-4 rounded-xl shadow-lg shadow-sky-600/30 hover:shadow-sky-600/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 group">
                                 <svg class="w-5 h-5 text-white transition-transform duration-200 group-hover:translate-y-0.5"
                                     fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
-                                <span>Download Brochure</span>
+                                <span><%= isHi ? 'कैटलॉग डाउनलोड करें' : 'Download Brochure' %></span>
                             </a>
                         </div>
                     </div>
@@ -147,6 +166,37 @@
 
 
         <!-- ========================================== -->
+        <!-- 2. FARMER DIRECT-FROM-FACTORY & 5-YEAR GUARANTEE -->
+        <!-- ========================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-12">
+            <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-emerald-700/60 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <span class="inline-block text-[11px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-600/40">
+                        <%= isHi ? 'किसान विशेष · सीधे फैक्ट्री से' : 'Farmer Direct Supply · Fatehabad Plant' %>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
+                        <%= isHi ? '5 साल की गारंटी और सीधे फैक्ट्री से सप्लाई' : '5-Year Guarantee with Direct-from-Factory Supply' %>
+                    </h2>
+                    <p class="text-sm text-emerald-100 leading-relaxed max-w-2xl">
+                        <%= isHi
+                            ? 'बिना किसी बिचौलिए के फतेहाबाद फैक्ट्री से सीधे खेत तक IS 17425:2020 (Class 2 · 0.32 MPa) स्प्रिंकलर पाइप। हर पाइप पर बैच कोड, साइज और ब्रांड प्रिंटिंग के साथ 5 साल की मैन्युफैक्चरिंग गारंटी।'
+                            : 'Order IS 17425:2020 (Class 2 · 0.32 MPa) quick-coupled sprinkler pipes directly from our Fatehabad manufacturing plant with full batch traceability and a 5-year manufacturing guarantee.' %>
+                    </p>
+                </div>
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+                    <a href="https://wa.me/919812877822" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
+                        <span><%= isHi ? 'व्हाट्सएप किसान लाइन: 98128-77822' : 'WhatsApp Farmer Line: 98128-77822' %></span>
+                    </a>
+                    <a href="tel:+919812877822"
+                        class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs px-6 py-3 rounded-xl transition">
+                        <span><%= isHi ? 'कॉल करें: 98128-77822' : 'Call Farmer Line: 98128-77822' %></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
         <!-- 3. BIS CERTIFIED SPRINKLER PIPES (IS 17425:2020) -->
         <!-- ========================================== -->
         <section id="sprinkler-products" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16">
@@ -154,19 +204,20 @@
             <!-- Section Header -->
             <div class="mb-10 text-left" data-aos="fade-up">
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-black tracking-widest text-[#0284c7] uppercase">BIS CERTIFIED SPRINKLER
-                        PIPES</span>
+                    <span class="text-xs font-black tracking-widest text-[#0284c7] uppercase"><%= isHi ? 'बीएसआई प्रमाणित स्प्रिंकलर पाइप' : 'BIS CERTIFIED SPRINKLER PIPES' %></span>
                     <span class="w-10 h-[2px] bg-[#0284c7]"></span>
                 </div>
                 <p class="text-sm sm:text-base text-slate-600 max-w-3xl">
-                    Solanki HDPE Sprinkler Pipes conform strictly to Indian Standard IS 17425:2020 (Licence CM/L-9100289109).
+                    <%= isHi
+                        ? 'सोलंकी एचडीपीई स्प्रिंकलर पाइप भारतीय मानक IS 17425:2020 (लाइसेंस CM/L-9100289109) के अनुरूप निर्मित हैं।'
+                        : 'Solanki HDPE Sprinkler Pipes conform strictly to Indian Standard IS 17425:2020 (Licence CM/L-9100289109).' %>
                 </p>
             </div>
 
             <!-- 2 Standard Cards Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-                <!-- Card 1: IS 14151: Part 1 (Sprinkler Pipes) -->
+                <!-- Card 1: IS 17425:2020 (Sprinkler Pipes) -->
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 sm:p-8 flex flex-col justify-between hover:border-sky-300 transition-colors"
                     data-aos="fade-right">
                     <div>
@@ -197,7 +248,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Standard: <strong>IS 17425:2020 | CM/L-9100289109</strong></span>
+                                    <span>Standard: <strong><%= (typeof product !== 'undefined' && product && product.standards) ? product.standards : 'IS 17425:2020' %> | CM/L-9100289109</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
@@ -215,7 +266,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Material: <strong>Virgin Polyethylene (Class 2)</strong></span>
+                                    <span>Material: <strong><%= (typeof product !== 'undefined' && product && product.materialGrade) ? product.materialGrade : 'Virgin Polyethylene (Class 2)' %></strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
@@ -224,7 +275,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Size Range: <strong>OD 40–200 mm</strong></span>
+                                    <span>Size Range: <strong><%= (typeof product !== 'undefined' && product && product.sizeRange) ? product.sizeRange : 'OD 40–200 mm' %></strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
@@ -233,7 +284,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Pressure Class: <strong>Class 2 only (0.32 MPa at 30 °C)</strong></span>
+                                    <span>Pressure Class: <strong>Class 2 only, 0.32 MPa at 30 °C</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
@@ -266,7 +317,7 @@
 
                 </div>
 
-                <!-- Card 2: IS 14151: Part 2 (Quick-Action Couplers & Fittings) -->
+                <!-- Card 2: Quick-Action Couplers & Fittings (No ISI Claim) -->
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 sm:p-8 flex flex-col justify-between hover:border-sky-300 transition-colors"
                     data-aos="fade-left">
                     <div>
@@ -280,9 +331,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">IS 14151 (Part
-                                    2)</h3>
-                                <p class="text-sm font-bold text-[#0369a1]">Quick-Action Couplers & Fittings (No ISI Claim)</p>
+                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Quick-Action Couplers</h3>
+                                <p class="text-sm font-bold text-[#0369a1]">Fittings &amp; Couplers (No ISI Claim)</p>
                             </div>
                         </div>
 
@@ -305,7 +355,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Fitting Range: <strong>Couplers, Bends, Tees & End Plugs</strong></span>
+                                    <span>Fitting Range: <strong>Couplers, Bends, Tees &amp; End Plugs</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0369a1] shrink-0 mt-0.5" fill="currentColor"
@@ -314,7 +364,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Latch Type: <strong>Heavy-Duty C-Clamp & Spring Lock</strong></span>
+                                    <span>Latch Type: <strong>Heavy-Duty C-Clamp &amp; Spring Lock</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0369a1] shrink-0 mt-0.5" fill="currentColor"
@@ -323,7 +373,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Rubber Gasket: <strong>Flexible EPDM (Zero-Leakage)</strong></span>
+                                    <span>Rubber Gasket: <strong>Elastomeric Sealing Ring</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0369a1] shrink-0 mt-0.5" fill="currentColor"
@@ -341,7 +391,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Burst Resistance: <strong>Withstands >1.5x working pressure</strong></span>
+                                    <span>Working Pressure: <strong>Class 2 (0.32 MPa at 30 °C)</strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0369a1] shrink-0 mt-0.5" fill="currentColor"
@@ -350,8 +400,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Nozzle Compatibility: <strong>Standard 3/4" & 1" threaded
-                                            risers</strong></span>
+                                    <span>Nozzle Compatibility: <strong>Standard 3/4" &amp; 1" threaded risers</strong></span>
                                 </div>
                             </div>
 
@@ -402,7 +451,7 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
                             class="absolute bottom-3 left-3 bg-[#0369a1] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
-                            Automated Extrusion Lines
+                            In-House Extrusion Lines
                         </div>
                     </div>
                 </div>
@@ -525,8 +574,7 @@
                     </div>
                     <h4 class="text-lg font-black text-slate-900 mb-2">Laboratory & Pressure Testing</h4>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                        Full IS 14151 test battery on finished pipes and quick couplers — hydrostatic burst, leak
-                        testing, and latch pull-out.
+                        Full IS 17425:2020 test battery on finished pipes — hydrostatic testing and coupler joint checks.
                     </p>
                 </div>
 
@@ -682,7 +730,7 @@
         <% } %>
 
         <!-- ========================================== -->
-        <!-- 6. TECHNICAL SPECIFICATIONS (IS 14151 TABLE) -->
+        <!-- 6. TECHNICAL SPECIFICATIONS (IS 17425 TABLE) -->
         <!-- ========================================== -->
         <section id="specifications" class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16">
 
@@ -696,15 +744,15 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-2">
-                            Sprinkler Dimension & Pressure Chart
+                            <%= isHi ? 'स्प्रिंकलर पाइप साइज और प्रेशर चार्ट' : 'Sprinkler Dimension & Pressure Chart' %>
                         </h2>
                         <p class="text-sm sm:text-base text-slate-600">
-                            HDPE Sprinkler Pipes conforming to IS 17425:2020 (CM/L-9100289109).
+                            <%= isHi ? 'IS 17425:2020 (CM/L-9100289109) के अनुसार एचडीपीई स्प्रिंकलर पाइप।' : 'HDPE Sprinkler Pipes conforming to IS 17425:2020 (CM/L-9100289109).' %>
                         </p>
                     </div>
                     <div
                         class="bg-sky-50 text-[#0284c7] font-extrabold text-xs px-4 py-2 rounded-xl border border-sky-200/80 shadow-sm shrink-0">
-                        Standard Length: 6m (20 ft)
+                        <%= isHi ? 'मानक लंबाई: 6 मीटर (20 फीट)' : 'Standard Length: 6m (20 ft)' %>
                     </div>
                 </div>
             </div>
@@ -732,14 +780,14 @@
                                         <%= spec.size %>
                                     </td>
                                     <td class="py-4 px-6 border-r border-slate-100">
-                                        <%= spec.classType || 'Class 1 / Class 2' %>
+                                        <%= spec.classType || 'Class 2' %>
                                     </td>
                                     <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">
-                                        <%= spec.workingPressure || '2.5 - 4.0 kg/cm²' %>
+                                        <%= spec.workingPressure || '3.2 kg/cm²' %>
                                     </td>
                                     <td
                                         class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                        <%= spec.wallThickness || '1.80 - 2.80 mm' %>
+                                        <%= spec.wallThickness || 'As per IS 17425:2020' %>
                                     </td>
                                     <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick Latch</td>
                                 </tr>
@@ -748,27 +796,12 @@
                                         <tr class="hover:bg-sky-50/50 transition-colors">
                                             <td
                                                 class="py-4 px-6 font-extrabold text-slate-900 border-r border-slate-100 bg-slate-50/50">
-                                                50 mm</td>
-                                            <td class="py-4 px-6 border-r border-slate-100">Class 1 / Class 2</td>
-                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">2.5
-                                                – 3.2 kg/cm²</td>
-                                            <td
-                                                class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                                1.50 – 2.00 mm</td>
-                                            <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick
-                                                Latch</td>
-                                        </tr>
-                                        <tr class="hover:bg-sky-50/50 transition-colors">
-                                            <td
-                                                class="py-4 px-6 font-extrabold text-slate-900 border-r border-slate-100 bg-slate-50/50">
                                                 63 mm</td>
-                                            <td class="py-4 px-6 border-r border-slate-100">Class 1 / Class 2 / Class 3
-                                            </td>
-                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">2.5
-                                                – 4.0 kg/cm²</td>
+                                            <td class="py-4 px-6 border-r border-slate-100">Class 2</td>
+                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">3.2 kg/cm²</td>
                                             <td
                                                 class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                                1.80 – 2.80 mm</td>
+                                                2.00 – 2.40 mm</td>
                                             <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick
                                                 Latch</td>
                                         </tr>
@@ -776,13 +809,11 @@
                                             <td
                                                 class="py-4 px-6 font-extrabold text-slate-900 border-r border-slate-100 bg-slate-50/50">
                                                 75 mm</td>
-                                            <td class="py-4 px-6 border-r border-slate-100">Class 1 / Class 2 / Class 3
-                                                / Class 4</td>
-                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">2.5
-                                                – 6.0 kg/cm²</td>
+                                            <td class="py-4 px-6 border-r border-slate-100">Class 2</td>
+                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">3.2 kg/cm²</td>
                                             <td
                                                 class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                                2.10 – 3.70 mm</td>
+                                                2.50 – 2.90 mm</td>
                                             <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick
                                                 Latch</td>
                                         </tr>
@@ -790,13 +821,11 @@
                                             <td
                                                 class="py-4 px-6 font-extrabold text-slate-900 border-r border-slate-100 bg-slate-50/50">
                                                 90 mm</td>
-                                            <td class="py-4 px-6 border-r border-slate-100">Class 1 / Class 2 / Class 3
-                                                / Class 4</td>
-                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">2.5
-                                                – 6.0 kg/cm²</td>
+                                            <td class="py-4 px-6 border-r border-slate-100">Class 2</td>
+                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">3.2 kg/cm²</td>
                                             <td
                                                 class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                                2.60 – 4.50 mm</td>
+                                                2.90 – 3.40 mm</td>
                                             <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick
                                                 Latch</td>
                                         </tr>
@@ -804,13 +833,11 @@
                                             <td
                                                 class="py-4 px-6 font-extrabold text-slate-900 border-r border-slate-100 bg-slate-50/50">
                                                 110 mm</td>
-                                            <td class="py-4 px-6 border-r border-slate-100">Class 1 / Class 2 / Class 3
-                                                / Class 4</td>
-                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">2.5
-                                                – 6.0 kg/cm²</td>
+                                            <td class="py-4 px-6 border-r border-slate-100">Class 2</td>
+                                            <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">3.2 kg/cm²</td>
                                             <td
                                                 class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
-                                                3.20 – 5.50 mm</td>
+                                                3.40 – 3.90 mm</td>
                                             <td class="py-4 px-6 text-emerald-700 font-bold text-xs">C-Clamp / Quick
                                                 Latch</td>
                                         </tr>
@@ -989,7 +1016,7 @@
                                             </svg>
                                         </div>
                                         <h4 class="text-sm font-extrabold text-slate-900 mb-1 leading-snug">IS
-                                            14151 Certified</h4>
+                                            17425:2020 Licensed</h4>
                                         <p class="text-xs text-slate-500 leading-relaxed font-normal">
                                             Manufactured strictly in accordance with BIS licence IS 17425:2020.</p>
                                     </div>
@@ -1184,18 +1211,23 @@
                     </div>
 
                     <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-3">
-                        Let's Transform Agricultural Irrigation Together
+                        <%= isHi ? 'सीधे फैक्ट्री से स्प्रिंकलर पाइप ऑर्डर करें' : "Let's Transform Agricultural Irrigation Together" %>
                     </h3>
 
                     <p class="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed mb-8">
-                        Partner with Solanki Industries for high-efficiency sprinkler piping solutions
-                        engineered for water conservation, farmer prosperity, and maximum crop yield.
+                        <%= isHi
+                            ? 'IS 17425:2020 प्रमाणित स्प्रिंकलर पाइप, 5 साल की गारंटी और तेज़ डिलीवरी के लिए किसान हेल्पलाइन 98128-77822 पर संपर्क करें।'
+                            : 'Partner with Solanki Industries for high-efficiency sprinkler piping solutions engineered for water conservation, farmer prosperity, and maximum crop yield.' %>
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="https://wa.me/919812877822" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                            <span><%= isHi ? 'किसान व्हाट्सएप: 98128-77822' : 'Farmer WhatsApp: 98128-77822' %></span>
+                        </a>
                         <a href="/contact"
                             class="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold px-6 py-3 rounded-xl shadow-md transition-all">
-                            <span>Request a Quote</span>
+                            <span><%= isHi ? 'कोटेशन मांगें' : 'Request a Quote' %></span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1203,7 +1235,7 @@
                         </a>
                         <a href="/contact"
                             class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold px-6 py-3 rounded-xl transition-all">
-                            <span>Contact Us</span>
+                            <span><%= isHi ? 'संपर्क करें' : 'Contact Us' %></span>
                         </a>
                     </div>
                 </div>

@@ -17,12 +17,13 @@
     <% 
       const docsList = (typeof pageData !== 'undefined' && pageData && pageData.documents && pageData.documents.length) ? pageData.documents : [
         { icon: 'profile', title: 'Company Profile', description: 'Comprehensive corporate overview, manufacturing capacity, and technical infrastructure.', fileUrl: '/images/Catalog Solanki Pipes.pdf' },
-        { icon: 'bis', title: 'BIS Licence (IS 4984:2016)', description: 'Bureau of Indian Standards certification licence for HDPE pipes (CM/L 9100182616).', fileUrl: '/images/Catalog Solanki Pipes.pdf' },
-        { icon: 'iso', title: 'ISO 9001:2015 Certificate', description: 'Certified Quality Management System for consistent manufacturing excellence.', fileUrl: '/images/Catalog Solanki Pipes.pdf' },
-        { icon: 'gst', title: 'GST Registration Certificate', description: 'Official Government of India Goods and Services Tax credentials and registration details.', fileUrl: '/images/Catalog Solanki Pipes.pdf' },
+        { icon: 'bis', title: 'BIS Licence (IS 4984:2016)', description: 'Bureau of Indian Standards certification licence for HDPE pipes (CM/L 9100182616).', fileUrl: '' },
+        { icon: 'bis', title: 'BIS Licence (IS 14333:2022)', description: 'IS 14333:2022 Certificate for Sewerage & Effluent Discharge.', fileUrl: '' },
+        { icon: 'bis', title: 'BIS Licence (IS 17425:2020)', description: 'IS 17425:2020 Certificate for Sprinkler Irrigation.', fileUrl: '' },
+        { icon: 'gst', title: 'GST Registration Certificate', description: 'Official Government of India Goods and Services Tax credentials and registration details.', fileUrl: '' },
         { icon: 'catalog', title: 'Full Product Catalogue', description: 'Complete dimensional tables, pressure ratings (PN 2.5 to PN 10), and fittings range.', fileUrl: (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.catalogPdf) ? siteSettings.catalogPdf : '/images/Catalog Solanki Pipes.pdf' },
-        { icon: 'test', title: 'Sample Test Certificates', description: 'Hydrostatic, carbon dispersion, MFR, and density third-party batch test reports.', fileUrl: '/images/Catalog Solanki Pipes.pdf' },
-        { icon: 'msds', title: 'MSDS Material Safety', description: 'Comprehensive material safety data sheets for non-toxic, potable water applications.', fileUrl: '/images/Catalog Solanki Pipes.pdf' }
+        { icon: 'test', title: 'Sample Test Certificates', description: 'Hydrostatic, carbon dispersion, MFR, and density third-party batch test reports.', fileUrl: '' },
+        { icon: 'msds', title: 'MSDS Material Safety', description: 'Comprehensive material safety data sheets for non-toxic, potable water applications.', fileUrl: '' }
       ];
 
       function getDocIconSvg(doc, idx) {

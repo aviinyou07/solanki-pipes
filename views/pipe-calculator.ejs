@@ -1,0 +1,911 @@
+<%- include('partials/header') %>
+
+  <style>
+    #hdpe-pipe-calculator-app {
+      --paper: #eef1f5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5b6779;
+      --line: #d7dde6;
+      --line-soft: #e8ecf2;
+      --navy: #0b1f33;
+      --blue: #0759c7;
+      --blue-soft: #e8f0fd;
+      --input: #fff2a8;
+      --red: #b42318;
+      --steel: #1c2530;
+
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: 48px;
+    }
+
+    #hdpe-pipe-calculator-app *,
+    #hdpe-pipe-calculator-app *::before,
+    #hdpe-pipe-calculator-app *::after {
+      box-sizing: border-box;
+    }
+
+    #hdpe-pipe-calculator-app .calc-topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+    }
+
+    #hdpe-pipe-calculator-app .calc-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    #hdpe-pipe-calculator-app .calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    #hdpe-pipe-calculator-app .calc-brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      margin: 0;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    #hdpe-pipe-calculator-app .calc-brand span {
+      font-weight: 400;
+      opacity: .75;
+    }
+
+    #hdpe-pipe-calculator-app .calc-sub {
+      font-size: 12px;
+      opacity: .78;
+      margin-top: 4px;
+      color: #e2e8f0;
+    }
+
+    #hdpe-pipe-calculator-app .calc-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #hdpe-pipe-calculator-app .calc-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: transparent;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color .15s ease;
+    }
+
+    #hdpe-pipe-calculator-app .calc-btn:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    #hdpe-pipe-calculator-app .calc-btn-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+
+    #hdpe-pipe-calculator-app .calc-btn-primary:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+    }
+
+    #hdpe-pipe-calculator-app button:focus-visible,
+    #hdpe-pipe-calculator-app select:focus-visible,
+    #hdpe-pipe-calculator-app input:focus-visible,
+    #hdpe-pipe-calculator-app a:focus-visible {
+      outline: 3px solid #7fb0ff;
+      outline-offset: 2px;
+    }
+
+    #hdpe-pipe-calculator-app .calc-main {
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    #hdpe-pipe-calculator-app .calc-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    #hdpe-pipe-calculator-app .calc-card>h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--navy);
+    }
+
+    #hdpe-pipe-calculator-app .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    @media (min-width: 720px) {
+      #hdpe-pipe-calculator-app .form-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    #hdpe-pipe-calculator-app .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    #hdpe-pipe-calculator-app select,
+    #hdpe-pipe-calculator-app input {
+      width: 100%;
+      border: 1px solid #c3ccd8;
+      border-radius: 8px;
+      padding: 10px 11px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--input);
+      color: var(--blue);
+      line-height: 1.3;
+    }
+
+    #hdpe-pipe-calculator-app select:disabled,
+    #hdpe-pipe-calculator-app input:disabled {
+      background: #eef1f5;
+      color: #8a95a4;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    /* ---- pipe view ---- */
+    #hdpe-pipe-calculator-app .view {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      #hdpe-pipe-calculator-app .view {
+        grid-template-columns: 300px 1fr;
+      }
+    }
+
+    #hdpe-pipe-calculator-app .draw {
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: #fbfcfe;
+      padding: 6px;
+    }
+
+    #hdpe-pipe-calculator-app .draw svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #hdpe-pipe-calculator-app .dim {
+      fill: var(--muted);
+      font-size: 11px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    #hdpe-pipe-calculator-app .dim-strong {
+      fill: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #hdpe-pipe-calculator-app .dimline {
+      stroke: #8d99a8;
+      stroke-width: 1;
+    }
+
+    #hdpe-pipe-calculator-app .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      #hdpe-pipe-calculator-app .specs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    #hdpe-pipe-calculator-app .spec {
+      border: 1px solid var(--line-soft);
+      border-radius: 9px;
+      padding: 10px 11px;
+      background: #fff;
+    }
+
+    #hdpe-pipe-calculator-app .spec .k {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    #hdpe-pipe-calculator-app .spec .v {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.25;
+    }
+
+    #hdpe-pipe-calculator-app .spec .v small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    #hdpe-pipe-calculator-app .spec.hero {
+      background: var(--blue-soft);
+      border-color: #c5d9f7;
+    }
+
+    #hdpe-pipe-calculator-app .spec.hero .v {
+      font-size: 19px;
+      color: var(--navy);
+    }
+
+    #hdpe-pipe-calculator-app .unavailable {
+      color: var(--red);
+    }
+
+    #hdpe-pipe-calculator-app .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line-soft);
+      border-radius: 9px;
+    }
+
+    #hdpe-pipe-calculator-app table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 560px;
+      font-size: 13px;
+    }
+
+    #hdpe-pipe-calculator-app th,
+    #hdpe-pipe-calculator-app td {
+      border-bottom: 1px solid var(--line-soft);
+      padding: 9px 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    #hdpe-pipe-calculator-app th:first-child,
+    #hdpe-pipe-calculator-app td:first-child {
+      text-align: left;
+    }
+
+    #hdpe-pipe-calculator-app th {
+      background: #f3f5f9;
+      color: #3c4657;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    #hdpe-pipe-calculator-app tr.active td {
+      background: var(--blue-soft);
+      font-weight: 700;
+    }
+
+    #hdpe-pipe-calculator-app tr:last-child td {
+      border-bottom: 0;
+    }
+
+    #hdpe-pipe-calculator-app .na {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    #hdpe-pipe-calculator-app .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    #hdpe-pipe-calculator-app .note p {
+      margin: 0 0 8px;
+    }
+
+    #hdpe-pipe-calculator-app .note b {
+      color: #3c4657;
+    }
+
+    #hdpe-pipe-calculator-app .calc-foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 0;
+    }
+
+    #calc-toast {
+      position: fixed;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      bottom: 20px;
+      background: #0b1f33;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      transition: .18s;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    #calc-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media print {
+
+      header,
+      footer,
+      #hdpe-pipe-calculator-app .calc-actions,
+      #calc-toast {
+        display: none !important;
+      }
+
+      #hdpe-pipe-calculator-app {
+        background: #fff;
+        padding-bottom: 0;
+      }
+
+      #hdpe-pipe-calculator-app .calc-card {
+        break-inside: avoid;
+        border-color: #bbb;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hdpe-pipe-calculator-app * {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div id="hdpe-pipe-calculator-app">
+    <div class="calc-topbar">
+      <div class="calc-wrap calc-head">
+        <div>
+          <h1 class="calc-brand">Solanki Pipes <span>&nbsp;|&nbsp; HDPE Pipe Specification Tool</span></h1>
+          <div class="calc-sub">IS 4984:2016 &middot; PE 63 / PE 80 / PE 100 &middot; 16 mm to 2000 mm</div>
+        </div>
+        <div class="calc-actions">
+          <button id="calc-copyBtn" class="calc-btn" type="button">Copy specs</button>
+          <button id="calc-shareBtn" class="calc-btn" type="button">Copy link</button>
+          <button class="calc-btn" type="button" onclick="window.print()">Print</button>
+          <a href="/hdpe" class="calc-btn">HDPE Pipes</a>
+          <a href="/contact" class="calc-btn calc-btn-primary">Request Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-main">
+
+      <section class="calc-card">
+        <h2>1. Choose the pipe</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="calc-enterBy">Select by</label>
+            <select id="calc-enterBy">
+              <option value="PN">Pressure class</option>
+              <option value="SDR">SDR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-grade">Material grade</label>
+            <select id="calc-grade">
+              <option>PE 63</option>
+              <option>PE 80</option>
+              <option selected>PE 100</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-pn">PN (bar)</label>
+            <select id="calc-pn"></select>
+          </div>
+          <div class="field">
+            <label for="calc-sdr">SDR</label>
+            <select id="calc-sdr" disabled></select>
+          </div>
+          <div class="field">
+            <label for="calc-size">Outside diameter (mm)</label>
+            <select id="calc-size"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-card">
+        <h2>2. Pipe section &mdash; drawn to scale</h2>
+        <div class="view">
+          <div class="draw">
+            <svg id="calc-xsec" viewBox="0 0 300 300" role="img" aria-labelledby="calc-xsecTitle">
+              <title id="calc-xsecTitle">Cross section of the selected pipe</title>
+            </svg>
+          </div>
+          <div>
+            <div class="specs" id="calc-specs"></div>
+            <div class="draw" id="calc-lsecWrap" style="margin-top:12px">
+              <svg id="calc-lsec" viewBox="0 0 560 180" role="img" aria-labelledby="calc-lsecTitle">
+                <title id="calc-lsecTitle">Cut length of the selected pipe showing wall thickness</title>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-card">
+        <h2>3. Quantity, weight and water volume</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="calc-qty">Length required (m)</label>
+            <input id="calc-qty" type="number" min="1" step="1" value="1000">
+          </div>
+          <div class="field">
+            <label for="calc-unitLen">Supplied as</label>
+            <select id="calc-unitLen">
+              <option value="100">Coil of 100 m</option>
+              <option value="50">Coil of 50 m</option>
+              <option value="6" selected>Straight length 6 m</option>
+              <option value="12">Straight length 12 m</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-vel">Flow at velocity</label>
+            <select id="calc-vel">
+              <option value="0.6">0.6 m/s</option>
+              <option value="1">1.0 m/s</option>
+              <option value="1.5" selected>1.5 m/s</option>
+              <option value="2">2.0 m/s</option>
+              <option value="2.5">2.5 m/s</option>
+            </select>
+          </div>
+        </div>
+        <div class="specs" id="calc-estimate" style="margin-top:14px"></div>
+      </section>
+
+      <section class="calc-card">
+        <h2>4. All classes available in <span id="calc-sizeLabel">110</span> mm</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SDR</th>
+                <th>PN (<span id="calc-gradeLabel">PE 100</span>)</th>
+                <th>Wall thickness (mm)</th>
+                <th>Bore (mm)</th>
+                <th>Weight (kg/m)</th>
+              </tr>
+            </thead>
+            <tbody id="calc-chartBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="calc-card">
+        <h2>Notes</h2>
+        <div class="note">
+          <p><b>Data source.</b> Wall thickness and weight figures follow IS 4984:2016, the Indian Standard for high
+            density polyethylene pipes for water supply.</p>
+          <p><b>Wall thickness.</b> The first figure is the minimum wall; the second is the maximum permitted by the
+            standard. Our pipe is made to hold the minimum wall at every point.</p>
+          <p><b>Bore.</b> Calculated from the outside diameter and wall thickness. The larger bore goes with the minimum
+            wall, the smaller bore with the maximum wall.</p>
+          <p><b>Weight.</b> Theoretical weight per metre from the standard. Actual weight varies a little with the wall
+            thickness held during production.</p>
+          <p><b>Flow figure.</b> Indicative only &mdash; bore area multiplied by the velocity you select. It is not a
+            substitute for a hydraulic design that accounts for friction loss, fittings and head.</p>
+          <p><b>Not available.</b> Some SDR and size combinations are outside the standard's tables, so no figure is
+            shown.</p>
+          <p><b>Sprinkler, sewerage and other standards.</b> We also manufacture to IS 14333:2022 for sewerage and IS
+            14151 for sprinkler systems. <a href="/contact"
+              style="color:#0759c7;font-weight:700;text-decoration:underline;">Ask us for those charts or custom project
+              quotes.</a></p>
+        </div>
+        <div class="calc-foot">Solanki Industries &middot; Fatehabad Road, Mehuwala, Fatehabad 125053, Haryana &middot;
+          solankipipes.com</div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="calc-toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    (function () {
+      /* ====== PIPE DATA - IS 4984:2016 (edit here only) ====== */
+      const HDPE_DATA = {
+        sdrs: [41, 33, 26, 21, 17, 13.6, 11, 9],
+        sizes: [16, 20, 25, 32, 40, 50, 63, 75, 90, 110, 125, 140, 160, 180, 200, 225, 250, 280, 315, 355, 400, 450, 500, 560, 630, 710, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000],
+        chart: { "16": { "9": { "uw": 0.084, "min": 2, "max": 2.3 } }, "20": { "11": { "uw": 0.113, "min": 2, "max": 2.3 }, "9": { "uw": 0.132, "min": 2.3, "max": 2.7 } }, "25": { "13.6": { "uw": 0.144, "min": 2, "max": 2.3 }, "11": { "uw": 0.169, "min": 2.3, "max": 2.7 }, "9": { "uw": 0.202, "min": 2.8, "max": 3.2 } }, "32": { "17": { "uw": 0.188, "min": 2, "max": 2.3 }, "13.6": { "uw": 0.23, "min": 2.4, "max": 2.8 }, "11": { "uw": 0.274, "min": 3, "max": 3.4 }, "9": { "uw": 0.332, "min": 3.6, "max": 4.1 } }, "40": { "21": { "uw": 0.238, "min": 2, "max": 2.3 }, "17": { "uw": 0.292, "min": 2.4, "max": 2.8 }, "13.6": { "uw": 0.361, "min": 3, "max": 3.4 }, "11": { "uw": 0.436, "min": 3.7, "max": 4.2 }, "9": { "uw": 0.517, "min": 4.5, "max": 5.1 } }, "50": { "26": { "uw": 0.315, "min": 2, "max": 2.3 }, "21": { "uw": 0.37, "min": 2.4, "max": 2.8 }, "17": { "uw": 0.458, "min": 3, "max": 3.4 }, "13.6": { "uw": 0.556, "min": 3.7, "max": 4.2 }, "11": { "uw": 0.676, "min": 4.6, "max": 5.2 }, "9": { "uw": 0.802, "min": 5.6, "max": 6.3 } }, "63": { "26": { "uw": 0.498, "min": 2.5, "max": 2.9 }, "21": { "uw": 0.585, "min": 3, "max": 3.4 }, "17": { "uw": 0.713, "min": 3.8, "max": 4.3 }, "13.6": { "uw": 0.886, "min": 4.7, "max": 5.3 }, "11": { "uw": 1.069, "min": 5.8, "max": 6.5 }, "9": { "uw": 1.258, "min": 7, "max": 7.8 } }, "75": { "41": { "uw": 0.457, "min": 2, "max": 2.3 }, "33": { "uw": 0.543, "min": 2.3, "max": 2.7 }, "26": { "uw": 0.681, "min": 2.9, "max": 3.3 }, "21": { "uw": 0.837, "min": 3.6, "max": 4.1 }, "17": { "uw": 1.03, "min": 4.5, "max": 5.1 }, "13.6": { "uw": 1.256, "min": 5.6, "max": 6.3 }, "11": { "uw": 1.511, "min": 6.9, "max": 7.7 }, "9": { "uw": 1.79, "min": 8.4, "max": 9.4 } }, "90": { "41": { "uw": 0.63, "min": 2.2, "max": 2.6 }, "33": { "uw": 0.798, "min": 2.8, "max": 3.2 }, "26": { "uw": 0.989, "min": 3.5, "max": 4 }, "21": { "uw": 1.189, "min": 4.3, "max": 4.9 }, "17": { "uw": 1.445, "min": 5.3, "max": 6 }, "13.6": { "uw": 1.788, "min": 6.7, "max": 7.5 }, "11": { "uw": 2.151, "min": 8.2, "max": 9.2 }, "9": { "uw": 2.563, "min": 10, "max": 11.1 } }, "110": { "41": { "uw": 0.949, "min": 2.7, "max": 3.1 }, "33": { "uw": 1.171, "min": 3.4, "max": 3.9 }, "26": { "uw": 1.467, "min": 4.3, "max": 4.9 }, "21": { "uw": 1.802, "min": 5.3, "max": 6 }, "17": { "uw": 2.174, "min": 6.5, "max": 7.3 }, "13.6": { "uw": 2.651, "min": 8.1, "max": 9.1 }, "11": { "uw": 3.207, "min": 10, "max": 11.1 }, "9": { "uw": 3.842, "min": 12.3, "max": 13.7 } }, "125": { "41": { "uw": 1.228, "min": 3.1, "max": 3.6 }, "33": { "uw": 1.497, "min": 3.8, "max": 4.3 }, "26": { "uw": 1.869, "min": 4.9, "max": 5.5 }, "21": { "uw": 2.303, "min": 6, "max": 6.7 }, "17": { "uw": 2.794, "min": 7.4, "max": 8.3 }, "13.6": { "uw": 3.419, "min": 9.2, "max": 10.3 }, "11": { "uw": 4.16, "min": 11.4, "max": 12.7 }, "9": { "uw": 4.942, "min": 13.9, "max": 15.4 } }, "140": { "41": { "uw": 1.562, "min": 3.5, "max": 4 }, "33": { "uw": 1.884, "min": 4.3, "max": 4.9 }, "26": { "uw": 2.34, "min": 5.4, "max": 6.1 }, "21": { "uw": 2.884, "min": 6.7, "max": 7.5 }, "17": { "uw": 3.51, "min": 8.3, "max": 9.3 }, "13.6": { "uw": 4.283, "min": 10.3, "max": 11.5 }, "11": { "uw": 5.22, "min": 12.8, "max": 14.2 }, "9": { "uw": 6.213, "min": 15.6, "max": 17.3 } }, "160": { "41": { "uw": 1.977, "min": 4, "max": 4.5 }, "33": { "uw": 2.46, "min": 4.9, "max": 5.5 }, "26": { "uw": 3.072, "min": 6.2, "max": 7 }, "21": { "uw": 3.782, "min": 7.7, "max": 8.6 }, "17": { "uw": 4.606, "min": 9.5, "max": 10.6 }, "13.6": { "uw": 5.615, "min": 11.8, "max": 13.1 }, "11": { "uw": 6.806, "min": 14.6, "max": 16.2 }, "9": { "uw": 8.095, "min": 17.8, "max": 19.7 } }, "180": { "41": { "uw": 2.492, "min": 4.4, "max": 5 }, "33": { "uw": 3.113, "min": 5.5, "max": 6.2 }, "26": { "uw": 3.903, "min": 7, "max": 7.8 }, "21": { "uw": 4.753, "min": 8.6, "max": 9.6 }, "17": { "uw": 5.778, "min": 10.6, "max": 11.8 }, "13.6": { "uw": 7.103, "min": 13.3, "max": 14.8 }, "11": { "uw": 8.581, "min": 16.4, "max": 18.2 }, "9": { "uw": 10.226, "min": 20, "max": 22.1 } }, "200": { "41": { "uw": 3.096, "min": 4.9, "max": 5.5 }, "33": { "uw": 3.815, "min": 6.1, "max": 6.9 }, "26": { "uw": 4.778, "min": 7.7, "max": 8.6 }, "21": { "uw": 5.889, "min": 9.6, "max": 10.7 }, "17": { "uw": 7.136, "min": 11.8, "max": 13.1 }, "13.6": { "uw": 8.74, "min": 14.8, "max": 16.4 }, "11": { "uw": 10.584, "min": 18.2, "max": 20.2 }, "9": { "uw": 12.653, "min": 22.3, "max": 24.7 } }, "225": { "41": { "uw": 3.918, "min": 5.5, "max": 6.2 }, "33": { "uw": 4.857, "min": 6.9, "max": 7.7 }, "26": { "uw": 6.068, "min": 8.7, "max": 9.7 }, "21": { "uw": 7.442, "min": 10.8, "max": 12 }, "17": { "uw": 9.029, "min": 13.3, "max": 14.8 }, "13.6": { "uw": 11.099, "min": 16.6, "max": 18.4 }, "11": { "uw": 13.428, "min": 20.5, "max": 22.7 }, "9": { "uw": 15.973, "min": 25, "max": 27.6 } }, "250": { "41": { "uw": 4.801, "min": 6.1, "max": 6.9 }, "33": { "uw": 5.952, "min": 7.6, "max": 8.5 }, "26": { "uw": 7.51, "min": 9.7, "max": 10.8 }, "21": { "uw": 9.176, "min": 12, "max": 13.3 }, "17": { "uw": 11.108, "min": 14.8, "max": 16.4 }, "13.6": { "uw": 13.64, "min": 18.4, "max": 20.4 }, "11": { "uw": 16.577, "min": 22.8, "max": 25.2 }, "9": { "uw": 19.734, "min": 27.8, "max": 30.7 } }, "280": { "41": { "uw": 6.084, "min": 6.9, "max": 7.7 }, "33": { "uw": 7.454, "min": 8.5, "max": 9.5 }, "26": { "uw": 9.358, "min": 10.8, "max": 12 }, "21": { "uw": 11.458, "min": 13.4, "max": 14.9 }, "17": { "uw": 13.964, "min": 16.5, "max": 18.3 }, "13.6": { "uw": 17.13, "min": 20.6, "max": 22.8 }, "11": { "uw": 20.774, "min": 25.5, "max": 28.2 }, "9": { "uw": 24.781, "min": 31.2, "max": 34.5 } }, "315": { "41": { "uw": 7.643, "min": 7.7, "max": 8.6 }, "33": { "uw": 9.456, "min": 9.6, "max": 10.7 }, "26": { "uw": 11.866, "min": 12.2, "max": 13.6 }, "21": { "uw": 14.447, "min": 15, "max": 16.6 }, "17": { "uw": 17.694, "min": 18.6, "max": 20.6 }, "13.6": { "uw": 21.67, "min": 23.2, "max": 25.7 }, "11": { "uw": 26.286, "min": 28.7, "max": 31.7 }, "9": { "uw": 31.29, "min": 35, "max": 38.6 } }, "355": { "41": { "uw": 9.723, "min": 8.7, "max": 9.7 }, "33": { "uw": 11.972, "min": 10.8, "max": 12 }, "26": { "uw": 15.04, "min": 13.7, "max": 15.2 }, "21": { "uw": 18.345, "min": 17, "max": 18.8 }, "17": { "uw": 22.391, "min": 20.9, "max": 23.1 }, "13.6": { "uw": 27.481, "min": 26.2, "max": 29 }, "11": { "uw": 33.315, "min": 32.3, "max": 35.7 }, "9": { "uw": 39.808, "min": 39.5, "max": 43.6 } }, "400": { "41": { "uw": 12.325, "min": 9.8, "max": 10.9 }, "33": { "uw": 15.204, "min": 12.2, "max": 13.6 }, "26": { "uw": 19.001, "min": 15.4, "max": 17.1 }, "21": { "uw": 23.336, "min": 19.1, "max": 21.2 }, "17": { "uw": 28.49, "min": 23.6, "max": 26.1 }, "13.6": { "uw": 35.011, "min": 29.5, "max": 32.6 }, "11": { "uw": 42.289, "min": 36.4, "max": 40.2 }, "9": { "uw": 50.519, "min": 44.5, "max": 49.1 } }, "450": { "41": { "uw": 15.541, "min": 11, "max": 12.2 }, "33": { "uw": 19.234, "min": 13.7, "max": 15.2 }, "26": { "uw": 24.017, "min": 17.4, "max": 19.3 }, "21": { "uw": 29.581, "min": 21.5, "max": 23.8 }, "17": { "uw": 35.99, "min": 26.5, "max": 29.3 }, "13.6": { "uw": 44.158, "min": 33.1, "max": 36.6 }, "11": { "uw": 53.487, "min": 41, "max": 45.2 }, "9": { "uw": 63.833, "min": 50, "max": 55.1 } }, "500": { "41": { "uw": 19.131, "min": 12.2, "max": 13.6 }, "33": { "uw": 23.666, "min": 15.2, "max": 16.9 }, "26": { "uw": 29.76, "min": 19.3, "max": 21.4 }, "21": { "uw": 36.497, "min": 23.9, "max": 26.4 }, "17": { "uw": 44.5, "min": 29.5, "max": 32.6 }, "13.6": { "uw": 54.559, "min": 36.8, "max": 40.6 }, "11": { "uw": 66.122, "min": 45.5, "max": 50.2 }, "9": { "uw": 78.877, "min": 55.6, "max": 61.3 } }, "560": { "41": { "uw": 24.092, "min": 13.7, "max": 15.2 }, "33": { "uw": 29.656, "min": 17, "max": 18.8 }, "26": { "uw": 37.354, "min": 21.6, "max": 23.9 }, "21": { "uw": 45.679, "min": 26.7, "max": 29.5 }, "17": { "uw": 55.709, "min": 33, "max": 36.4 }, "13.6": { "uw": 68.379, "min": 41.2, "max": 45.5 }, "11": { "uw": 82.819, "min": 51, "max": 56.2 }, "9": { "uw": 98.93, "min": 62.3, "max": 68.7 } }, "630": { "41": { "uw": 30.389, "min": 15.4, "max": 17.1 }, "33": { "uw": 37.465, "min": 19.1, "max": 21.2 }, "26": { "uw": 47.198, "min": 24.3, "max": 26.9 }, "21": { "uw": 57.704, "min": 30, "max": 33.1 }, "17": { "uw": 70.442, "min": 37.1, "max": 41 }, "13.6": { "uw": 86.601, "min": 46.4, "max": 51.2 }, "11": { "uw": 104.836, "min": 57.3, "max": 63.2 }, "9": { "uw": 125.086, "min": 70, "max": 77.1 } }, "710": { "41": { "uw": 38.535, "min": 17.4, "max": 19.3 }, "33": { "uw": 47.852, "min": 21.6, "max": 23.9 }, "26": { "uw": 59.846, "min": 27.4, "max": 30.3 }, "21": { "uw": 73.581, "min": 33.9, "max": 37.4 }, "17": { "uw": 89.598, "min": 41.8, "max": 46.1 }, "13.6": { "uw": 109.994, "min": 52.3, "max": 57.7 }, "11": { "uw": 133.457, "min": 64.6, "max": 71.2 }, "9": { "uw": 159.142, "min": 78.9, "max": 86.9 } }, "800": { "41": { "uw": 49.022, "min": 19.6, "max": 21.7 }, "33": { "uw": 60.56, "min": 24.3, "max": 26.9 }, "26": { "uw": 76.118, "min": 30.8, "max": 34 }, "21": { "uw": 93.156, "min": 38.1, "max": 42.1 }, "17": { "uw": 113.708, "min": 47.1, "max": 52 }, "13.6": { "uw": 139.847, "min": 58.9, "max": 64.9 }, "11": { "uw": 169.421, "min": 72.8, "max": 80.2 }, "9": { "uw": 202.028, "min": 88.9, "max": 97.9 } }, "900": { "41": { "uw": 62.126, "min": 22, "max": 24.3 }, "33": { "uw": 76.534, "min": 27.3, "max": 30.2 }, "26": { "uw": 96.464, "min": 34.7, "max": 38.3 }, "21": { "uw": 118.008, "min": 42.9, "max": 47.3 }, "17": { "uw": 143.941, "min": 53, "max": 58.4 }, "13.6": { "uw": 176.791, "min": 66.2, "max": 73 }, "11": { "uw": 214.396, "min": 81.9, "max": 90.2 }, "9": { "uw": 255.639, "min": 100, "max": 110.1 } }, "1000": { "41": { "uw": 76.489, "min": 24.4, "max": 27 }, "33": { "uw": 94.375, "min": 30.4, "max": 33.6 }, "26": { "uw": 118.935, "min": 38.5, "max": 42.5 }, "21": { "uw": 145.796, "min": 47.7, "max": 52.6 }, "17": { "uw": 177.735, "min": 58.9, "max": 64.9 }, "13.6": { "uw": 218.447, "min": 73.6, "max": 81.1 }, "11": { "uw": 264.412, "min": 91, "max": 100.2 }, "9": { "uw": 315.787, "min": 111.2, "max": 122.5 } }, "1200": { "41": { "uw": 110.215, "min": 29.3, "max": 32.4 }, "33": { "uw": 136.004, "min": 36.4, "max": 40.2 }, "26": { "uw": 171.099, "min": 46.2, "max": 51 }, "21": { "uw": 209.684, "min": 57.2, "max": 63.1 }, "17": { "uw": 255.681, "min": 70.6, "max": 77.8 }, "13.6": { "uw": 314.348, "min": 88.3, "max": 97.3 }, "11": { "uw": 380.754, "min": 109.1, "max": 120.2 } }, "1400": { "41": { "uw": 149.675, "min": 34.2, "max": 37.8 }, "33": { "uw": 185.416, "min": 42.5, "max": 46.9 }, "26": { "uw": 232.918, "min": 53.9, "max": 59.4 }, "21": { "uw": 285.338, "min": 66.7, "max": 73.5 }, "17": { "uw": 347.95, "min": 82.4, "max": 90.8 }, "13.6": { "uw": 427.832, "min": 103, "max": 113.4 } }, "1600": { "41": { "uw": 195.627, "min": 39.1, "max": 43.2 }, "33": { "uw": 241.783, "min": 48.5, "max": 53.5 }, "26": { "uw": 304.251, "min": 61.6, "max": 67.9 }, "21": { "uw": 372.404, "min": 76.2, "max": 84 }, "17": { "uw": 454.618, "min": 94.2, "max": 103.6 }, "13.6": { "uw": 558.771, "min": 117.7, "max": 129.6 } }, "1800": { "41": { "uw": 247.721, "min": 44, "max": 48.5 }, "33": { "uw": 306.136, "min": 54.6, "max": 60.2 }, "26": { "uw": 384.848, "min": 69.3, "max": 76.4 }, "21": { "uw": 471.788, "min": 85.8, "max": 94.5 }, "17": { "uw": 575.043, "min": 105.9, "max": 116.6 } }, "2000": { "41": { "uw": 305.958, "min": 48.8, "max": 53.8 }, "33": { "uw": 377.5, "min": 60.7, "max": 66.9 }, "26": { "uw": 475.183, "min": 77, "max": 84.8 }, "21": { "uw": 582.089, "min": 95.3, "max": 105 }, "17": { "uw": 710.138, "min": 117.7, "max": 129.6 } } },
+        pnMap: { "PE 63": { "41": 2, "33": 2.5, "26": 3.2, "21": 4, "17": 5, "13.6": 6, "11": 8, "9": 10 }, "PE 80": { "41": 2.5, "33": 3.2, "26": 4, "21": 5, "17": 6, "13.6": 8, "11": 10, "9": 12.5 }, "PE 100": { "41": 3, "33": 4, "26": 5, "21": 6, "17": 8, "13.6": 10, "11": 12.5, "9": 16 } }
+      };
+
+      /* ====== helpers ====== */
+      const $ = id => document.getElementById(id);
+      const EPS = 1e-9;
+      const num = v => {
+        if (v === "" || v === null || v === undefined) return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      };
+      const key = v => String(Number(v));
+
+      let state = { enterBy: "PN", grade: "PE 100", pn: 6, sdr: 21, size: 110 };
+
+      function pnForSdr(grade, sdr) {
+        const m = HDPE_DATA.pnMap[grade] || {};
+        const v = m[key(sdr)];
+        return v === undefined ? null : v;
+      }
+
+      function sdrForPn(grade, pn) {
+        const m = HDPE_DATA.pnMap[grade] || {};
+        for (const [sdr, mapped] of Object.entries(m)) {
+          if (Math.abs(Number(mapped) - Number(pn)) < EPS) return Number(sdr);
+        }
+        return null;
+      }
+
+      function rowFor(size, sdr) {
+        const bySize = HDPE_DATA.chart[String(size)];
+        return (bySize && sdr != null) ? (bySize[key(sdr)] || null) : null;
+      }
+
+      function availList(size) {
+        const l = HDPE_DATA.sdrs.filter(s => rowFor(size, s));
+        if (!l.length) return "no class in this chart";
+        return "SDR " + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]);
+      }
+
+      /* geometry derived from OD and wall thickness */
+      function geometry(od, tmin, tmax) {
+        const boreMax = od - 2 * tmin;          // thinnest allowed wall -> widest bore
+        const boreMin = od - 2 * tmax;
+        const boreMean = (boreMax + boreMin) / 2;
+        const area = Math.PI * Math.pow(boreMean / 2, 2);   // mm2
+        return { boreMin, boreMax, boreMean, area, litresPerM: area / 1000 };
+      }
+
+      /* ====== drawing ====== */
+      const C_WALL = "#1c2530", C_TOL = "#7d8794", C_BORE = "#ffffff", C_STRIPE = "#0759c7";
+
+      function drawCrossSection(od, tmin, tmax) {
+        const svg = $("calc-xsec");
+        if (od == null || tmin == null) {
+          svg.innerHTML = '<text x="150" y="145" text-anchor="middle" class="dim">Choose an available SDR</text>';
+          return;
+        }
+        const cx = 150, cy = 142, R = 100;
+        const k = R / (od / 2);
+        const rMin = Math.max((od / 2 - tmin) * k, 0);
+        const rMax = Math.max((od / 2 - tmax) * k, 0);
+
+        let stripes = "";
+        [270, 0, 90, 180].forEach(a => {
+          const a1 = (a - 6) * Math.PI / 180, a2 = (a + 6) * Math.PI / 180;
+          const rIn = R - Math.max(Math.min(6, R - rMin), 2);
+          stripes += `<path d="M ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}
+        A ${R} ${R} 0 0 1 ${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)}
+        L ${cx + rIn * Math.cos(a2)} ${cy + rIn * Math.sin(a2)}
+        A ${rIn} ${rIn} 0 0 0 ${cx + rIn * Math.cos(a1)} ${cy + rIn * Math.sin(a1)} Z" fill="${C_STRIPE}"/>`;
+        });
+
+        // leader from the wall out to the label, at 45 degrees
+        const ang = -140 * Math.PI / 180;
+        const lx = cx + (R - (R - rMin) / 2) * Math.cos(ang), ly = cy + (R - (R - rMin) / 2) * Math.sin(ang);
+        const ex = cx - 96, ey = cy - 104;
+
+        svg.innerHTML = `
+    <defs>
+      <marker id="calc-ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#8d99a8"/></marker>
+      <marker id="calc-arS" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+        <path d="M7,0 L0,3.5 L7,7 Z" fill="#8d99a8"/></marker>
+    </defs>
+
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="${C_WALL}"/>
+    <circle cx="${cx}" cy="${cy}" r="${rMin}" fill="${C_TOL}"/>
+    <circle cx="${cx}" cy="${cy}" r="${rMax}" fill="${C_BORE}"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0b1f33" stroke-width="1"/>
+    <circle cx="${cx}" cy="${cy}" r="${rMax}" fill="none" stroke="#5b6779" stroke-width="1"/>
+    ${stripes}
+
+    <circle cx="${lx}" cy="${ly}" r="2" fill="#0b1f33"/>
+    <line class="dimline" x1="${lx}" y1="${ly}" x2="${ex + 66}" y2="${ey + 4}"/>
+    <line class="dimline" x1="${ex + 66}" y1="${ey + 4}" x2="${ex + 4}" y2="${ey + 4}"/>
+    <text class="dim-strong" x="${ex + 4}" y="${ey}" >wall ${fmt(tmin, 1)} mm</text>
+
+    <line class="dimline" x1="${cx - rMax}" y1="${cy}" x2="${cx + rMax}" y2="${cy}"
+          marker-start="url(#calc-arS)" marker-end="url(#calc-ar)"/>
+    <text class="dim" x="${cx}" y="${cy - 8}" text-anchor="middle">bore ${fmt(od - 2 * tmin, 1)} mm</text>
+
+    <line class="dimline" x1="${cx - R}" y1="${cy + R + 6}" x2="${cx - R}" y2="${cy + R + 30}" stroke-dasharray="3 3"/>
+    <line class="dimline" x1="${cx + R}" y1="${cy + R + 6}" x2="${cx + R}" y2="${cy + R + 30}" stroke-dasharray="3 3"/>
+    <line class="dimline" x1="${cx - R}" y1="${cy + R + 24}" x2="${cx + R}" y2="${cy + R + 24}"
+          marker-start="url(#calc-arS)" marker-end="url(#calc-ar)"/>
+    <text class="dim-strong" x="${cx}" y="${cy + R + 44}" text-anchor="middle">OD ${od} mm</text>`;
+      }
+
+      function drawLengthSection(od, tmin, tmax, mark) {
+        const svg = $("calc-lsec");
+        if (od == null || tmin == null) { svg.innerHTML = ""; return; }
+
+        const x0 = 20, xCut = 142, x1 = 456, H = 108, top = 26;
+        const k = H / od;
+        const w = Math.max(tmin * k, 1.5);
+        const wTol = Math.max((tmax - tmin) * k, 0);
+
+        // magnified wall detail on the right
+        const dx = 480, dy = top, dw = 66, dh = H;
+        const avail = (x1 - xCut) - 24;
+        const markFs = Math.max(7.6, Math.min(11.5, avail / (mark.length * 0.62)));
+        const mag = Math.min(dh / (tmin + (tmax - tmin) + 0.0001) * 0.45, 34);
+        const mMin = tmin * mag, mTol = (tmax - tmin) * mag;
+        const mTot = Math.min(mMin + mTol, dh - 20);
+        const mScaleMin = mMin * (mTot / (mMin + mTol));
+        const mScaleTol = mTol * (mTot / (mMin + mTol));
+
+        svg.innerHTML = `
+    <defs>
+      <pattern id="calc-hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#4a5563" stroke-width="2"/>
+      </pattern>
+      <marker id="calc-ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#8d99a8"/></marker>
+      <marker id="calc-ar2S" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+        <path d="M7,0 L0,3.5 L7,7 Z" fill="#8d99a8"/></marker>
+    </defs>
+
+    <!-- cut portion: bore open -->
+    <rect x="${x0}" y="${top}" width="${xCut - x0}" height="${H}" fill="#fff" stroke="#8d99a8" stroke-width="1"/>
+    <rect x="${x0}" y="${top}" width="${xCut - x0}" height="${w}" fill="${C_WALL}"/>
+    <rect x="${x0}" y="${top}" width="${xCut - x0}" height="${w}" fill="url(#calc-hatch)" opacity=".4"/>
+    <rect x="${x0}" y="${top + w}" width="${xCut - x0}" height="${wTol}" fill="${C_TOL}" opacity=".5"/>
+    <rect x="${x0}" y="${top + H - w}" width="${xCut - x0}" height="${w}" fill="${C_WALL}"/>
+    <rect x="${x0}" y="${top + H - w}" width="${xCut - x0}" height="${w}" fill="url(#calc-hatch)" opacity=".4"/>
+    <rect x="${x0}" y="${top + H - w - wTol}" width="${xCut - x0}" height="${wTol}" fill="${C_TOL}" opacity=".5"/>
+
+    <!-- outside of the pipe with stripes and printed marking -->
+    <rect x="${xCut}" y="${top}" width="${x1 - xCut}" height="${H}" fill="${C_WALL}"/>
+    <rect x="${xCut}" y="${top + H * 0.13}" width="${x1 - xCut}" height="${Math.max(H * 0.055, 3)}" fill="${C_STRIPE}"/>
+    <rect x="${xCut}" y="${top + H * 0.80}" width="${x1 - xCut}" height="${Math.max(H * 0.055, 3)}" fill="${C_STRIPE}"/>
+    <clipPath id="calc-bodyClip"><rect x="${xCut}" y="${top}" width="${x1 - xCut}" height="${H}"/></clipPath>
+    <g clip-path="url(#calc-bodyClip)">
+      <text x="${xCut + 12}" y="${top + H * 0.56}" fill="#ffffff" font-size="${markFs}"
+            font-family="Consolas,Menlo,monospace" letter-spacing="0.3">${mark}</text>
+    </g>
+    <line x1="${xCut}" y1="${top}" x2="${xCut}" y2="${top + H}" stroke="#8d99a8" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- OD dimension -->
+    <line class="dimline" x1="${x0 - 9}" y1="${top}" x2="${x0 - 9}" y2="${top + H}"
+          marker-start="url(#calc-ar2S)" marker-end="url(#calc-ar2)"/>
+    <text class="dim-strong" x="${x0 - 14}" y="${top + H / 2}" text-anchor="middle"
+          transform="rotate(-90 ${x0 - 14} ${top + H / 2})">OD ${od}</text>
+
+    <!-- detail box: wall enlarged -->
+    <line class="dimline" x1="${x1}" y1="${top + w / 2}" x2="${dx}" y2="${dy + 6}" stroke-dasharray="3 3"/>
+    <rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" fill="#fbfcfe" stroke="#c3ccd8"/>
+    <rect x="${dx}" y="${dy + 10}" width="${dw}" height="${mScaleMin}" fill="${C_WALL}"/>
+    <rect x="${dx}" y="${dy + 10}" width="${dw}" height="${mScaleMin}" fill="url(#calc-hatch)" opacity=".4"/>
+    <rect x="${dx}" y="${dy + 10 + mScaleMin}" width="${dw}" height="${mScaleTol}" fill="${C_TOL}" opacity=".5"/>
+    <rect x="${dx + 4}" y="${dy + dh - 32}" width="9" height="9" fill="${C_WALL}"/>
+    <text class="dim" x="${dx + 17}" y="${dy + dh - 24}">min ${fmt(tmin, 1)}</text>
+    <rect x="${dx + 4}" y="${dy + dh - 18}" width="9" height="9" fill="${C_TOL}" opacity=".5"/>
+    <text class="dim" x="${dx + 17}" y="${dy + dh - 10}">max ${fmt(tmax, 1)}</text>
+    <text class="dim" x="${dx}" y="${dy - 6}">wall enlarged</text>
+
+    <text class="dim" x="${x0}" y="${top + H + 22}">Left end cut open. Wall is drawn to scale against the diameter; grey band is the tolerance IS 4984 allows.</text>`;
+      }
+
+      /* ====== render ====== */
+      function fmt(n, d) { return Number(n).toFixed(d); }
+
+      function render() {
+        state.enterBy = $("calc-enterBy").value;
+        state.grade = $("calc-grade").value;
+        state.pn = num($("calc-pn").value);
+        state.sdr = num($("calc-sdr").value);
+        state.size = num($("calc-size").value);
+
+        if (state.enterBy === "PN") {
+          const s = sdrForPn(state.grade, state.pn);
+          if (s != null) { state.sdr = s; $("calc-sdr").value = s; }
+        } else {
+          const p = pnForSdr(state.grade, state.sdr);
+          if (p != null) { state.pn = p; $("calc-pn").value = p; }
+        }
+
+        const od = state.size;
+        const row = rowFor(od, state.sdr);
+        const ok = !!row;
+        const g = ok ? geometry(od, row.min, row.max) : null;
+
+        /* spec cards */
+        $("calc-specs").innerHTML = ok ? `
+      <div class="spec hero"><div class="k">Wall thickness</div>
+        <div class="v">${fmt(row.min, 1)} &ndash; ${fmt(row.max, 1)} mm<small>minimum &ndash; maximum</small></div></div>
+      <div class="spec hero"><div class="k">Inside diameter (bore)</div>
+        <div class="v">${fmt(g.boreMin, 1)} &ndash; ${fmt(g.boreMax, 1)} mm<small>at max &ndash; min wall</small></div></div>
+      <div class="spec hero"><div class="k">Weight</div>
+        <div class="v">${fmt(row.uw, 3)} kg/m<small>theoretical</small></div></div>
+      <div class="spec"><div class="k">Outside diameter</div><div class="v">${od} mm</div></div>
+      <div class="spec"><div class="k">SDR</div><div class="v">${state.sdr}</div></div>
+      <div class="spec"><div class="k">Pressure class</div><div class="v">PN ${state.pn}<small>${state.grade}</small></div></div>
+    ` : `
+      <div class="spec hero"><div class="k">Wall thickness</div>
+        <div class="v unavailable">Not available<small>${od} mm is listed in ${availList(od)}</small></div></div>
+      <div class="spec"><div class="k">Outside diameter</div><div class="v">${od} mm</div></div>
+      <div class="spec"><div class="k">SDR</div><div class="v">${state.sdr ?? "&mdash;"}</div></div>
+      <div class="spec"><div class="k">Pressure class</div><div class="v">PN ${state.pn ?? "&mdash;"}<small>${state.grade}</small></div></div>
+    `;
+
+        const mark = `SOLANKI  IS 4984:2016  ${state.grade.replace(" ", "")}  PN ${state.pn}  SDR ${state.sdr}  ${od} mm`;
+        $("calc-lsecWrap").style.display = ok ? "" : "none";
+        drawCrossSection(ok ? od : null, ok ? row.min : null, ok ? row.max : null);
+        drawLengthSection(ok ? od : null, ok ? row.min : null, ok ? row.max : null, mark);
+
+        /* estimator */
+        const qty = Math.max(0, num($("calc-qty").value) || 0);
+        const unit = num($("calc-unitLen").value);
+        const vel = num($("calc-vel").value);
+        if (ok && qty > 0) {
+          const pieces = Math.ceil(qty / unit);
+          const totalKg = qty * row.uw;
+          const perPiece = unit * row.uw;
+          const flow = g.area * 1e-6 * vel * 3600;   // m3/h
+          $("calc-estimate").innerHTML = `
+        <div class="spec hero"><div class="k">Total weight</div>
+          <div class="v">${totalKg.toLocaleString('en-IN', { maximumFractionDigits: 0 })} kg<small>${(totalKg / 1000).toFixed(2)} MT for ${qty.toLocaleString('en-IN')} m</small></div></div>
+        <div class="spec hero"><div class="k">Pieces needed</div>
+          <div class="v">${pieces.toLocaleString('en-IN')} &times; ${unit} m<small>${perPiece.toFixed(1)} kg each</small></div></div>
+        <div class="spec hero"><div class="k">Water held</div>
+          <div class="v">${g.litresPerM.toFixed(2)} litre/m<small>${(g.litresPerM * qty / 1000).toFixed(1)} m&sup3; in full line</small></div></div>
+        <div class="spec"><div class="k">Bore area</div><div class="v">${(g.area / 100).toFixed(1)} cm&sup2;</div></div>
+        <div class="spec"><div class="k">Flow at ${vel} m/s</div><div class="v">${flow.toFixed(1)} m&sup3;/h<small>${(flow / 3.6).toFixed(1)} litre/s</small></div></div>
+        <div class="spec"><div class="k">Weight per 100 m</div><div class="v">${(row.uw * 100).toFixed(1)} kg</div></div>`;
+        } else {
+          $("calc-estimate").innerHTML = `<div class="spec"><div class="k">Quantity</div>
+        <div class="v unavailable">Enter a length and pick a class that is available</div></div>`;
+        }
+
+        /* full chart */
+        $("calc-sizeLabel").textContent = od;
+        $("calc-gradeLabel").textContent = state.grade;
+        $("calc-chartBody").innerHTML = HDPE_DATA.sdrs.map(sdr => {
+          const d = rowFor(od, sdr);
+          const p = pnForSdr(state.grade, sdr);
+          const gg = d ? geometry(od, d.min, d.max) : null;
+          const on = Number(sdr) === Number(state.sdr) ? ' class="active"' : '';
+          return `<tr${on}>
+        <td><b>${sdr}</b></td>
+        <td>${p == null ? "&mdash;" : "PN " + p}</td>
+        <td>${d ? `${fmt(d.min, 1)} &ndash; ${fmt(d.max, 1)}` : '<span class="na">Not available</span>'}</td>
+        <td>${d ? `${fmt(gg.boreMin, 1)} &ndash; ${fmt(gg.boreMax, 1)}` : "&mdash;"}</td>
+        <td>${d ? fmt(d.uw, 3) : "&mdash;"}</td>
+      </tr>`;
+        }).join("");
+
+        syncUrl();
+      }
+
+      /* ====== setup ====== */
+      function fillSizes() {
+        $("calc-size").innerHTML = HDPE_DATA.sizes.map(x => `<option value="${x}">${x}</option>`).join("");
+        $("calc-sdr").innerHTML = HDPE_DATA.sdrs.map(x => `<option value="${x}">${x}</option>`).join("");
+        $("calc-size").value = state.size;
+        $("calc-sdr").value = state.sdr;
+      }
+
+      function fillPn() {
+        const map = HDPE_DATA.pnMap[state.grade] || {};
+        const opts = HDPE_DATA.sdrs.map(s => map[String(s)]).filter(x => x !== undefined);
+        $("calc-pn").innerHTML = opts.map(x => `<option value="${x}">${x}</option>`).join("");
+        if (opts.some(x => Number(x) === Number(state.pn))) $("calc-pn").value = state.pn;
+        else { state.pn = opts[0]; $("calc-pn").value = state.pn; }
+      }
+
+      function setMode() {
+        const byPn = $("calc-enterBy").value === "PN";
+        $("calc-pn").disabled = !byPn;
+        $("calc-sdr").disabled = byPn;
+      }
+
+      function specText() {
+        const row = rowFor(state.size, state.sdr);
+        const g = row ? geometry(state.size, row.min, row.max) : null;
+        return [
+          "SOLANKI PIPES - HDPE pipe specification (IS 4984:2016)",
+          `${state.grade} | PN ${state.pn} | SDR ${state.sdr} | OD ${state.size} mm`,
+          row ? `Wall thickness: ${row.min} - ${row.max} mm` : "Wall thickness: not available",
+          row ? `Bore: ${g.boreMin.toFixed(1)} - ${g.boreMax.toFixed(1)} mm` : "",
+          row ? `Weight: ${row.uw.toFixed(3)} kg/m` : "",
+          "solankipipes.com"
+        ].filter(Boolean).join("\n");
+      }
+
+      function toast(msg) {
+        const t = $("calc-toast");
+        t.textContent = msg; t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1700);
+      }
+
+      async function copy(text, msg) {
+        try { await navigator.clipboard.writeText(text); toast(msg); }
+        catch (e) { window.prompt("Copy this:", text); }
+      }
+
+      function syncUrl() {
+        const p = new URLSearchParams({ grade: state.grade, sdr: state.sdr, od: state.size });
+        history.replaceState(null, "", location.pathname + "?" + p.toString());
+      }
+
+      function readUrl() {
+        const p = new URLSearchParams(location.search);
+        const g = p.get("grade"), s = num(p.get("sdr")), o = num(p.get("od"));
+        if (g && HDPE_DATA.pnMap[g]) state.grade = g;
+        if (s != null && HDPE_DATA.sdrs.includes(s)) state.sdr = s;
+        if (o != null && HDPE_DATA.sizes.includes(o)) state.size = o;
+        if (s != null) {
+          state.enterBy = "SDR";
+          const pn = pnForSdr(state.grade, state.sdr);
+          if (pn != null) state.pn = pn;
+        }
+      }
+
+      readUrl();
+      $("calc-grade").value = state.grade;
+      $("calc-enterBy").value = state.enterBy;
+      fillSizes();
+      fillPn();
+      setMode();
+
+      document.querySelectorAll("#hdpe-pipe-calculator-app select, #hdpe-pipe-calculator-app input").forEach(el => {
+        const ev = el.tagName === "INPUT" ? "input" : "change";
+        el.addEventListener(ev, () => {
+          if (el.id === "calc-grade") { state.grade = el.value; fillPn(); }
+          if (el.id === "calc-enterBy") setMode();
+          render();
+        });
+      });
+
+      $("calc-copyBtn").addEventListener("click", () => copy(specText(), "Specs copied"));
+      $("calc-shareBtn").addEventListener("click", () => copy(location.href, "Link copied"));
+
+      render();
+    })();
+  </script>
+
+  <%- include('partials/footer') %>

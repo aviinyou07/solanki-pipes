@@ -58,7 +58,7 @@
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Page Main
                                 Headline</label>
-                            <input type="text" name="headline" placeholder="e.g. HDPE SPRINKLER PIPES (IS 14151)"
+                            <input type="text" name="headline" placeholder="e.g. HDPE SPRINKLER PIPES (IS 17425:2020)"
                                 value="<%= product ? (product.headline || product.name) : '' %>"
                                 class="w-full border border-gray-300 rounded-lg py-2.5 px-3.5 focus:outline-none focus:border-blue-500 text-sm">
                         </div>
@@ -93,7 +93,7 @@
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Standards &
                                 Certification</label>
-                            <input type="text" name="standards" placeholder="e.g. IS 4984:2016 or IS 14151 (Part 1 & 2)"
+                            <input type="text" name="standards" placeholder="e.g. IS 4984:2016 or IS 17425:2020"
                                 value="<%= product ? product.standards : '' %>"
                                 class="w-full border border-gray-300 rounded-lg py-2.5 px-3.5 focus:outline-none focus:border-blue-500 text-sm">
                         </div>
@@ -388,6 +388,7 @@
                         </button>
                     </div>
 
+                    <input type="hidden" name="hasFeaturesField" value="1">
                     <div id="features-container" class="space-y-4">
                         <% if (product && product.features && product.features.length> 0) { %>
                             <% product.features.forEach((feat, idx)=> { %>
@@ -442,7 +443,7 @@
                                                 <label
                                                     class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Feature
                                                     Title *</label>
-                                                <input type="text" name="featureTitles" value="IS 14151 Certified"
+                                                <input type="text" name="featureTitles" value="IS 17425:2020 Licensed"
                                                     placeholder="Feature Title"
                                                     class="w-full bg-white border border-gray-300 rounded-lg p-2 text-xs font-bold">
                                             </div>
@@ -488,6 +489,7 @@
                         </button>
                     </div>
 
+                    <input type="hidden" name="hasSpecsField" value="1">
                     <div id="specs-container" class="space-y-3">
                         <% if (product && product.specifications && product.specifications.length> 0) { %>
                             <% product.specifications.forEach(spec=> { %>

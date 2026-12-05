@@ -63,7 +63,7 @@ async function seed() {
         const certsFilePath = path.join(__dirname, 'data', 'certifications.json');
         if (fs.existsSync(certsFilePath)) {
             const rawCerts = fs.readFileSync(certsFilePath, 'utf8');
-            const certsData = JSON.parse(rawCerts);
+            const certsData = JSON.parse(rawCerts).map(({ _id, id, ...rest }) => rest);
             await Certification.deleteMany({});
             await Certification.insertMany(certsData);
             console.log(`Successfully seeded ${certsData.length} certifications.`);

@@ -44,7 +44,7 @@
       },
       {
         "title": "Hydrostatic Strength",
-        "description": "High pressure resistance from PN 2.5 up to PN 16.",
+        "description": "High pressure resistance from PN 2.5 up to PN 10.",
         "icon": "https://cdn-icons-png.flaticon.com/512/3100/3100137.png"
       },
       {
@@ -75,27 +75,27 @@
     ],
     "headline": "HDPE PIPES",
     "heroSubtitle": "Solanki Pipes manufactures HDPE Pipes from 20 mm to 1000 mm OD with pressure ratings from PN 2.5 to PN 10, in PE 80 and PE 100 grades, conforming to IS 4984:2016.",
-    "materialGrade": "PE 80 / PE 100 Virgin Polymers",
-    "pressureRating": "PN 2.5 to PN 16 (SDR 7.4 to SDR 17)",
+    "materialGrade": "PE 63, PE 80 & PE 100",
+    "pressureRating": "PN 2.5 to PN 10",
     "sizeRange": "20 mm to 1000 mm OD",
-    "standards": "IS 4984:2016",
+    "standards": "IS 4984:2016 & IS 14333:2022",
     "tagline": "Better pipe, Better life",
-    "videoDescription": "Experience our high-speed automated extrusion line and in-house hydrostatic burst testing guaranteeing 50+ years of operational lifecycle.",
+    "videoDescription": "Experience our in-house extrusion line and hydrostatic burst testing.",
     "videoFile": "",
     "videoTitle": "Solanki HDPE Extrusion & BIS Testing Demonstration",
     "videoUrl": "",
     "specifications": [
       {
-        "size": "63 mm",
-        "classType": "Class 1 / Class 2",
-        "wallThickness": "1.80 - 2.80 mm",
-        "workingPressure": "2.5 - 4.0 kg/cm²"
+        "size": "20 – 1000 mm OD",
+        "classType": "IS 4984: PE 63 / PE 80 / PE 100",
+        "wallThickness": "As per IS 4984:2016 (Table 4)",
+        "workingPressure": "PN 2.5 – PN 10"
       },
       {
-        "size": "34mm",
-        "classType": "Class 1 / Class 2",
-        "wallThickness": "1.80 - 2.80 mm",
-        "workingPressure": "2.5 - 4.0 kg/cm²"
+        "size": "63 – 1000 mm OD",
+        "classType": "IS 14333: PE 80 / PE 100",
+        "wallThickness": "As per IS 14333:2022",
+        "workingPressure": "PN 2.5 – PN 10"
       }
     ],
     "id": "hdpe"
@@ -172,7 +172,7 @@
     "name": "HDPE Sprinkler Pipe",
     "pressureRating": "Class 2: 0.32 MPa (3.2 kg/cm²) max. working pressure at 30 °C",
     "shortDescription": "Class 2 (3.2 kg/cm²) quick-coupled HDPE sprinkler pipe, 63 to 200 mm OD, for the mains, sub-mains and laterals of portable sprinkler systems.",
-    "sizeRange": "63 mm to 200 mm OD",
+    "sizeRange": "40 mm to 200 mm OD",
     "slug": "sprinkler",
     "specifications": [
       {

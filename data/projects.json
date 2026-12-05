@@ -1,161 +1,271 @@
 [
   {
-    "id": "ludhiana-stp",
-    "title": "Successful HDPE Pipeline Execution for STP Project – Mega Food Park, Ludhiana",
-    "shortDescription": "Successful HDPE Pipeline Execution for STP Project – Mega Food Park, Ludhiana",
-    "longDescription": "Solanki Industries (Solanki Pipes) successfully executed the full-scale HDPE pipeline supply, laying, and jointing work for the STP Project of Mega Food Park, Ludhiana. The project was commissioned under the esteemed Department of Soil & Water Conservation, Punjab, to build a reliable sewerage and water reclamation system supporting regional industrial growth and ecology.",
-    "image": "/images/project_1.jpg",
-    "category": "STP Project",
-    "location": "Samrala, Ludhiana, Punjab",
-    "department": "Department of Soil & Water Conservation, Punjab",
-    "segment": "Sewage Treatment Plant (STP) & Waste Management",
-    "execution": "Directly Executed by Solanki Industries",
-    "specsDescription": "A total of 10,000 meters of HDPE pipeline was meticulously supplied and installed by our unit, utilizing two key standard dimensions:",
+    "_id": "ludhiana-stp",
+    "title": "Rajasthan IGNP Irrigation: 1,200+ km HDPE Pipe Supply for Pressurised Irrigation",
+    "shortDescription": "1,200+ km of BIS-licensed IS 4984 HDPE pipes supplied for pressurised irrigation works under the Indira Gandhi Nahar Pariyojana (IGNP) in western Rajasthan.",
+    "longDescription": "Solanki Pipes supplied more than 1,200 km of HDPE pipes for pressurised irrigation works under the Indira Gandhi Nahar Pariyojana (IGNP) — the canal system that carries water across the Thar desert of western Rajasthan. Manufactured at our plant in Fatehabad, Haryana, the pipes were delivered in multiple packages to command areas in Hanumangarh, Bikaner, Churu, Jodhpur and Phalodi, helping farmland move from open-channel flow to efficient pressurised irrigation.",
+    "image": "/images/lift_irrigation.jpeg",
+    "category": "Canal & Pressurised Irrigation — Government Infrastructure",
+    "location": "Hanumangarh, Bikaner, Churu, Jodhpur & Phalodi (Rajasthan)",
+    "department": "Indira Gandhi Nahar Department",
+    "segment": "Water Resources Department, Government of Rajasthan",
+    "execution": "Government Execution (Multi-Package Delivery)",
+    "specsDescription": "HDPE pipes manufactured to IS 4984:2016 for pressurised irrigation in hot, sandy desert terrain, with tight control of wall thickness, ovality and pressure performance.",
     "specifications": [
       {
-        "size": "250 mm OD HDPE Pipes",
-        "rating": "PE 80 • PN 4 rating"
+        "size": "110 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada4"
       },
       {
-        "size": "200 mm OD HDPE Pipes",
-        "rating": "PE 80 • PN 4 rating"
+        "size": "125 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada5"
+      },
+      {
+        "size": "140 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada6"
+      },
+      {
+        "size": "160 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada7"
+      },
+      {
+        "size": "180 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada8"
+      },
+      {
+        "size": "200 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61ada9"
+      },
+      {
+        "size": "225 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61adaa"
+      },
+      {
+        "size": "250 mm  OD HDPE Pipes",
+        "rating": "PE 100 - PN6/ PN 4 ",
+        "_id": "6aef233a87bc2a418c61adab"
       }
     ],
-    "specsFootnote": "* All pipes supplied and installed were fully manufactured in-house by Solanki Industries, complying strictly with Indian Standard IS 4984 (BIS standards) for water and wastewater applications.",
+    "specsFootnote": "All pipes were manufactured in-house at our Fatehabad, Haryana plant to IS 4984:2016 and cleared through batch testing before dispatch.",
     "executionSteps": [
-      "Laying and jointing were carried out utilizing advanced standard HDPE butt fusion jointing techniques under strict compliance with BIS and departmental guidelines.",
-      "All onsite engineering and distribution activities were directly overseen and completed by the skilled execution division of Solanki Industries (Solanki Pipes).",
-      "Upon final hydrostatic testing, pressure assessment, and jointing verification, the operational system was formally handed over to the Department of Soil & Water Conservation, Punjab."
+      "Factory Inspection & Quality Clearance: All manufactured HDPE pipes underwent extensive physical testing and witnessed inspections by CIPET at the factory premises prior to dispatch.",
+      "On-Site Random Sampling & Approval: Upon receipt at the site stores, IGNP authorities selected random samples for additional third-party testing; material clearance for the lots was officially granted only after successful test results."
     ],
     "inspections": [
+      {
+        "name": "CIPET, Jaipur ",
+        "text": "Plastic piping certification",
+        "logo": "/images/cipet.png",
+        "_id": "6aef233a87bc2a418c61adac"
+      },
+      {
+        "name": "Shri Ram Testing Lab",
+        "text": "Delhi Lab certification",
+        "logo": "/images/shriramlab.png",
+        "_id": "6aef233a87bc2a418c61adad"
+      },
+      {
+        "name": "CIPET, Baddi",
+        "text": "Plastic piping certification",
+        "logo": "/images/cipet.png",
+        "_id": "6aef233a87bc2a418c61adae"
+      },
       {
         "name": "CIPET, Amritsar",
         "text": "Plastic piping certification",
-        "logo": "/images/cipet.png"
-      },
-      {
-        "name": "Shri Ram Testing Lab",
-        "text": "Delhi Lab certification",
-        "logo": "/images/shriramlab.png"
+        "logo": "/images/cipet.png",
+        "_id": "6aef233a87bc2a418c61adaf"
       }
     ],
-    "outcomeTitle": "Supporting sustainable water management and state industrial expansion",
-    "outcomeDescription": "The STP pipeline is fully operational at the Mega Food Park, Ludhiana, providing flawless sewerage collection and treated effluent flow, minimizing environmental discharge.",
-    "outcomeBtnText": "Enquire for STP Projects",
-    "outcomeBtnLink": "/contact",
-    "createdDate": "2026-06-08"
+    "outcomeTitle": "1,200+ km of HDPE Pipe Powering Rajasthan's Pressurised Irrigation",
+    "outcomeDescription": "Large-scale, multi-package delivery to one of India's flagship irrigation programmes — proof of our capacity to supply government infrastructure across North India.",
+    "outcomeBtnText": "Explore Our HDPE Pipes",
+    "outcomeBtnLink": "/hdpe",
+    "createdDate": "2026-06-08",
+    "order": 0,
+    "id": "ludhiana-stp"
   },
   {
-    "id": "lift-irrigation-630mm",
-    "title": "630 mm PE100 PN10 HDPE Pipeline Supply",
-    "shortDescription": "Supply and deployment of massive diameter HDPE pipes for heavy lift irrigation schemes, facilitating wide-scale farm water transport across rural grids.",
-    "longDescription": "This project involved the engineering and manufacture of large diameter HDPE pipes to support massive lift irrigation grids. Under the agricultural development initiatives, these pipelines transport water over high elevations to remote farming sectors, enhancing soil health and agricultural output.",
-    "image": "/images/lift_irrigation.jpeg",
-    "category": "Irrigation Project",
-    "location": "Fatehabad, Haryana",
-    "department": "Department of Agriculture & Water Resources",
-    "segment": "Lift Irrigation Scheme",
+    "_id": "test-automated-project",
+    "title": "Jammu & Kashmir Jal Jeevan Mission: 100+ km HDPE Pipe Supply",
+    "shortDescription": "100+ km of IS 4984 HDPE pipes (PE 80 & PE 100) supplied to the Jal Shakti Department (PHE), Jammu & Kashmir, for Har Ghar Jal rural drinking water schemes.",
+    "longDescription": "Solanki Pipes supplied more than 100 km of BIS-licensed HDPE pipes to the Jal Shakti Department (PHE), Union Territory of Jammu & Kashmir, for rural piped water supply under the Jal Jeevan Mission (Har Ghar Jal). The pipes were manufactured at our Fatehabad, Haryana plant and delivered to schemes in hilly terrain, where the flexibility, light weight and fusion-welded joints of HDPE make installation faster and more reliable.",
+    "image": "/images/homeProject_02.png",
+    "category": "Government Water Infrastructure / Jal Jeevan Mission",
+    "location": "Union Territory of Jammu & Kashmir, India",
+    "department": "Jal Shakti Department (PHE), Union Territory of Jammu & Kashmir",
+    "segment": "Rural Piped Water Supply / Public Health Engineering (PHE)",
+    "execution": "Direct Government Supply (Jal Shakti Department, PHE)",
+    "specsDescription": "PE 80 and PE 100 HDPE pipes to IS 4984:2016, suited to uneven hill terrain, cold winters and long-term pressure service.",
+    "specifications": [
+      {
+        "size": "20mm - 200mm OD HDPE Pipes",
+        "rating": "PE100 - PN10",
+        "_id": "6af02d9e87bc2a418c61be62"
+      }
+    ],
+    "specsFootnote": "All pipes were batch-tested before dispatch for dimensions and hydrostatic pressure performance.",
+    "executionSteps": [
+      "Staggered and secure transportation of over 100 KM of piping materials, overcoming extreme logistical bottlenecks to ensure on-time hill-terrain delivery to remote government depots."
+    ],
+    "inspections": [
+      {
+        "name": "CIPET, Baddi",
+        "text": "Plastic piping certification",
+        "logo": "/images/cipet.png",
+        "_id": "6af02d9e87bc2a418c61be63"
+      }
+    ],
+    "outcomeTitle": "Empowering Rural J&K with Safe Drinking Water",
+    "outcomeDescription": "Our timely supply of 100+ km of HDPE pipe is helping bring functional household tap connections to rural Jammu & Kashmir under the Har Ghar Jal programme.",
+    "outcomeBtnText": "Explore Our HDPE Pipes",
+    "outcomeBtnLink": "/hdpe",
+    "createdDate": "2026-06-08",
+    "order": 1,
+    "id": "test-automated-project"
+  },
+  {
+    "_id": "leh-ladakh-stp-outlet-pipeline-dn-500-pe100-hdpe-pipe-supply",
+    "title": "Leh, Ladakh STP Outlet Pipeline: DN 500 PE100 HDPE Pipe Supply",
+    "shortDescription": "DN 500 PE100 PN6 (SDR 21) HDPE pipes to IS 4984 supplied for a high-altitude STP outlet pipeline under the Executive Engineer, Igo–Phey Division, Leh (UT Ladakh).",
+    "longDescription": "Solanki Pipes supplied DN 500 HDPE pipes in PE100, PN6 (SDR 21), made to IS 4984 at our Fatehabad, Haryana plant, for a sewage treatment plant (STP) outlet pipeline under the Executive Engineer, Igo–Phey Division, Leh (UT Ladakh). The hydrostatic test on these pipes was witnessed by CIPET in our in-house laboratory, and the pipes passed.",
+    "image": "/images/project_1.jpg",
+    "category": "Sewerage & STP Outlet — Government Infrastructure",
+    "location": "Leh, UT Ladakh",
+    "department": "Executive Engineer, Igo–Phey Division, Leh (UT Ladakh)",
+    "segment": "STP Outlet Pipeline (Sewerage)",
+    "execution": "Pipe Supply (Solanki Industries)",
+    "specsDescription": "PE100 HDPE pipes made to IS 4984 for an STP outlet line at high altitude.",
+    "specifications": [
+      {
+        "size": "500 mm OD HDPE Pipes",
+        "rating": "PE 100 • PN 6 • SDR 21",
+        "_id": "6af02ebf87bc2a418c61bfa6"
+      }
+    ],
+    "specsFootnote": "* Conforming to IS 4984:2016.",
+    "executionSteps": [
+      "CIPET-witnessed hydrostatic test in our in-house laboratory — passed."
+    ],
+    "inspections": [
+      {
+        "name": "CIPET",
+        "text": "Witnessed hydrostatic test — passed",
+        "logo": "/images/cipet.png",
+        "_id": "6af02ebf87bc2a418c61bfa7"
+      }
+    ],
+    "outcomeTitle": "DN 500 HDPE Pipe for a High-Altitude STP Outlet in Leh",
+    "outcomeDescription": "PE100 PN6 pipe to IS 4984 for an STP outlet line in Ladakh, with the CIPET-witnessed hydrostatic test passed in our lab.",
+    "outcomeBtnText": "Explore Our HDPE Pipes",
+    "outcomeBtnLink": "/hdpe",
+    "order": 2,
+    "createdDate": "2026-11-08",
+    "id": "leh-ladakh-stp-outlet-pipeline-dn-500-pe100-hdpe-pipe-supply"
+  },
+  {
+    "_id": "hdpe-underground-pipeline-for-treated-water-irrigation-at-mega-food-park",
+    "title": "Treated-Water Irrigation Pipeline: 5.5 km HDPE Line at Mega Food Park, Ladhowal (Ludhiana, Punjab)",
+    "shortDescription": "A 5.5 km underground HDPE pipeline carrying treated water from a 5 MLD CETP-cum-STP to farmland at Mega Food Park, Ladhowal, Ludhiana, for the Department of Soil and Water Conservation, Punjab.",
+    "longDescription": "This turnkey project puts treated wastewater to work for sustainable agriculture. For the Department of Soil and Water Conservation, Punjab, the scope covers 5.5 km of PE 80 HDPE underground pipeline in 200 mm and 250 mm diameters, together with civil and electrical works: a 6 m × 4 m pump house and a 15 HP monoblock pumping set controlled by a variable frequency drive (VFD). The closed-loop reuse system channels treated effluent from the 5 MLD CETP-cum-STP at Mega Food Park, Ladhowal, directly to agricultural fields, conserving groundwater and giving farms a reliable irrigation source.",
+    "image": "/images/homeProject_03.png",
+    "category": "Water Infrastructure & Underground Pipeline Systems",
+    "location": "Mega Food Park, Ladhowal, Tehsil-Ludhiana West, Punjab",
+    "department": "Department of Soil and Water Conservation, Punjab.",
+    "segment": "Agricultural Irrigation & Wastewater Management",
     "execution": "Directly Executed by Solanki Industries",
-    "specsDescription": "Over 5,000 meters of high-density PE100 pipes were manufactured, verified, and delivered to handle high-pressure water grids.",
+    "specsDescription": "PE 80 HDPE pipes in 200 mm and 250 mm diameters, selected for durability, smooth flow and long service in agricultural water supply.",
+    "specifications": [
+      {
+        "size": "200 mm - 250 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 rating",
+        "_id": "6aef236187bc2a418c61ae0b"
+      }
+    ],
+    "specsFootnote": "HDPE joints are butt-fusion welded for a leak-free line, laid in trenches up to 1.5 m deep with controlled gradients and soil compaction.",
+    "executionSteps": [
+      "Manufacturing & Factory Testing (FAT): Production of PE-80 HDPE pipes, valves, and mechanical components at the manufacturing facility, followed by rigorous internal quality control (QC) and factory acceptance testing to ensure compliance with IS-4984-2016 standards.",
+      "Third-Party Inspection (TPI) Pre-Dispatch Audit: An independent Third-Party Inspection agency (e.g., Shri Ram Lab) conducts a pre-dispatch quality audit at the factory, verifying ISI marks, pressure ratings, and material specifications before approving the lot for dispatch.",
+      "Material Dispatch & Contractor Site Receiving: The approved materials are securely transported from the factory to the project site. The contractor takes delivery, verifies the inventory against TPI clearance reports, checks for transit damage, and ensures proper on-site storage.",
+      "Site Execution & TPI Monitoring: The contractor executes the installation (trenching, butt-fusion welding, civil construction, and pump setup) according to approved designs. TPI conducts periodic site inspections to verify that construction quality and pipe laying align with technical specifications.",
+      "Final Hydraulic Testing & Official Handover: Post-installation, the contractor performs mandatory hydraulic pressure testing in the presence of the TPI and the client (Department of Soil and Water Conservation, Punjab). Upon successful validation, TPI issues the final completion certificate, and the functional project is handed over"
+    ],
+    "inspections": [],
+    "outcomeTitle": "Turning Treated Wastewater into an Irrigation Resource",
+    "outcomeDescription": "The pipeline is designed to carry 5 MLD of treated effluent through 5.5 km of HDPE line, giving farms a dependable irrigation source while reducing demand on groundwater.",
+    "outcomeBtnText": "Enquire for Department of Soil and Water Conservation, Punjab.",
+    "outcomeBtnLink": "/contact",
+    "createdDate": "2026-08-30",
+    "order": 3,
+    "id": "hdpe-underground-pipeline-for-treated-water-irrigation-at-mega-food-park"
+  },
+  {
+    "_id": "haryana-pre-monsoon-flood-works-225-to-630-mm-hdpe-pipe-supply",
+    "title": "Haryana Pre-Monsoon Flood Works: 225 to 630 mm HDPE Pipe Supply",
+    "shortDescription": "PE80 PN4 HDPE pipes from 225 mm to 630 mm supplied to the Irrigation & Water Resources Department, Haryana, for pre-monsoon flood-protection works in low-lying areas.",
+    "longDescription": "Solanki Pipes supplied large-diameter PE80 PN4 HDPE pipes, from 225 mm up to 630 mm, to the Irrigation & Water Resources Department, Government of Haryana, for pre-monsoon flood-protection works in low-lying areas. Supplies went to I&WR works at Fatehabad (630 mm), Bhiwani (500 mm and 280 mm), Hisar (450 mm), Karnal (400 mm), Gohana (355 mm) and Rohtak (225 mm).",
+    "image": "/images/pipe_deployment.jpeg",
+    "category": "Flood Protection — Government Infrastructure",
+    "location": "Fatehabad, Bhiwani, Hisar, Karnal, Gohana & Rohtak (Haryana)",
+    "department": "Irrigation & Water Resources Department, Govt of Haryana",
+    "segment": "Flood Protection",
+    "execution": "Pipe Supply (Solanki Industries)",
+    "specsDescription": "Large-diameter PE80 HDPE pipes, PN4, supplied for flood-protection works across Haryana.",
     "specifications": [
       {
         "size": "630 mm OD HDPE Pipes",
-        "rating": "PE 100 • PN 10 rating"
-      }
-    ],
-    "specsFootnote": "* Conforming to IS 4984:2016 licensing standard.",
-    "executionSteps": [
-      "High-pressure fusion jointing for large diameter pipes.",
-      "Hydrostatic testing at PN15 to guarantee durability under stress.",
-      "On-time heavy transport dispatch to construction layout."
-    ],
-    "inspections": [
-      {
-        "name": "CIPET, Amritsar",
-        "text": "Compliance Verification",
-        "logo": "/images/cipet.png"
-      }
-    ],
-    "outcomeTitle": "Enabling reliable irrigation across 1,200 acres of rural cropland",
-    "outcomeDescription": "The high-volume water distribution network has been operating with zero pressure drop, boosting cropping efficiency for local farmers.",
-    "outcomeBtnText": "Enquire for Irrigation",
-    "outcomeBtnLink": "/contact",
-    "createdDate": "2026-05-15"
-  },
-  {
-    "id": "municipal-water-supply",
-    "title": "Government Municipal Water Supply Network",
-    "shortDescription": "Providing BIS-licensed, heavy-grade piping configurations for drinking water networks and municipality schemes supporting cities and villages.",
-    "longDescription": "Solanki Industries was chosen as the prime manufacturer for clean potable drinking water pipe installation across regional municipality networks. The pipes deployed must sustain long-term pressure and preserve hygienic water quality for local public distribution.",
-    "image": "/images/homeProject_05.png",
-    "category": "Govt Infrastructure",
-    "location": "Bhiwani District, Haryana",
-    "department": "Public Health Engineering Department (PHED), Haryana",
-    "segment": "Potable Municipal Water Distribution",
-    "execution": "Directly Executed by Solanki Industries",
-    "specsDescription": "Extensive municipality distribution spanning 15,000 meters of underground piping infrastructure.",
-    "specifications": [
-      {
-        "size": "110 mm OD HDPE Pipes",
-        "rating": "PE 80 • PN 6 rating"
+        "rating": "PE 80 • PN 4 • Fatehabad",
+        "_id": "6af04e7e87bc2a418c61c275"
       },
       {
-        "size": "90 mm OD HDPE Pipes",
-        "rating": "PE 80 • PN 6 rating"
-      }
-    ],
-    "specsFootnote": "* Licensed under BIS with IS 4984 certifications.",
-    "executionSteps": [
-      "Trench excavation and underground conduit laying.",
-      "Electrofusion and butt welding joints.",
-      "Flawless pressure flow and water hygiene certification testing."
-    ],
-    "inspections": [
+        "size": "500 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Bhiwani",
+        "_id": "6af04e7e87bc2a418c61c276"
+      },
       {
-        "name": "Shri Ram Testing Lab",
-        "text": "Delhi Lab certification",
-        "logo": "/images/shriramlab.png"
-      }
-    ],
-    "outcomeTitle": "Delivering clean potable water to over 25 rural communities",
-    "outcomeDescription": "The PHED network is completely online, delivering safe and regular drinking water flow with no reports of leakage.",
-    "outcomeBtnText": "Enquire for Municipal Projects",
-    "outcomeBtnLink": "/contact",
-    "createdDate": "2026-04-10"
-  },
-  {
-    "id": "test-automated-project",
-    "title": "Updated Automated Project",
-    "shortDescription": "This is an automated test short description.",
-    "longDescription": "Detailed description of the automated project execution.",
-    "image": "/images/project_1.jpg",
-    "category": "Automated Test Category",
-    "location": "Bhiwani, Haryana",
-    "department": "PHED Haryana",
-    "segment": "Water supply",
-    "execution": "Direct",
-    "specsDescription": "2000 meters of pipes were installed.",
-    "specifications": [
+        "size": "450 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Hisar",
+        "_id": "6af04e7e87bc2a418c61c277"
+      },
       {
-        "size": "160 mm Pipe",
-        "rating": "PE 80 PN 6"
+        "size": "400 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Karnal",
+        "_id": "6af04e7e87bc2a418c61c278"
+      },
+      {
+        "size": "355 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Gohana",
+        "_id": "6af04e7e87bc2a418c61c279"
+      },
+      {
+        "size": "280 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Bhiwani",
+        "_id": "6af04e7e87bc2a418c61c27a"
+      },
+      {
+        "size": "225 mm OD HDPE Pipes",
+        "rating": "PE 80 • PN 4 • Rohtak",
+        "_id": "6af04e7e87bc2a418c61c27b"
       }
     ],
     "specsFootnote": "",
     "executionSteps": [
-      "Standard butt welding jointing technique was used."
+      "Supplied to I&WR works for pre-monsoon flood protection in low-lying areas."
     ],
-    "inspections": [
-      {
-        "name": "Shri Ram Test Lab",
-        "text": "Compliance check",
-        "logo": "/images/shriramlab.png"
-      }
-    ],
-    "outcomeTitle": "Project successfully completed.",
-    "outcomeDescription": "Deployed pipelines are fully functional.",
-    "outcomeBtnText": "Enquire Now",
-    "outcomeBtnLink": "/contact",
-    "createdDate": "2026-06-08"
+    "inspections": [],
+    "outcomeTitle": "Large-Diameter HDPE for Haryana's Flood-Protection Works",
+    "outcomeDescription": "225–630 mm PE80 PN4 pipes supplied to I&WR works at Fatehabad, Bhiwani, Hisar, Karnal, Gohana and Rohtak for pre-monsoon flood protection.",
+    "outcomeBtnText": "Explore Our HDPE Pipes",
+    "outcomeBtnLink": "/hdpe",
+    "order": 4,
+    "createdDate": "2026-11-08",
+    "id": "haryana-pre-monsoon-flood-works-225-to-630-mm-hdpe-pipe-supply"
   }
 ]

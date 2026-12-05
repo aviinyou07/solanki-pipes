@@ -24,21 +24,53 @@
   },
   "leaders": [
     {
+      "_id": "6aef1324100f08f7fcd5aafd",
+      "id": "leader-1794052899943",
+      "__v": 0,
+      "closing": "With gratitude,",
+      "companyName": "SOLANKI PIPES",
+      "designation": "Founder",
+      "displayOrder": 1,
+      "greeting": "Dear Farmers, Customers, Partners and Well-wishers,",
+      "headline": "Rooted in the Soil,",
+      "headlineHighlight": "Trusted Season After Season",
+      "name": "Satpal Solanki",
+      "paragraphs": [
+        "Agriculture has been my life's work. Decades in the fields and with agricultural piping taught me what water means to a crop — and what a failed irrigation line costs a farmer in the middle of a season. That practical understanding is the foundation on which Solanki Industries was built in Fatehabad, Haryana.",
+        "Today, Solanki Pipes is a BIS-licensed HDPE pipe manufacturer holding three licences — IS 4984 for drinking water supply, IS 14333 for sewerage and IS 17425 for sprinkler irrigation. Our pipes serve farms, villages, towns and government infrastructure projects across Haryana, Punjab, Rajasthan, Jammu & Kashmir and Ladakh. Our scale has grown; our founding principle has not: manufacture it right, sell it honestly and stand behind every metre.",
+        "I remain actively involved in the company's direction, supported by a professional leadership team and more than 150 people who bring discipline and care to every shift. To every farmer, engineer, contractor and partner who has placed their trust in Solanki Pipes — thank you. Our commitment to you is the one a farmer makes to the land: honest work, patience and care."
+      ],
+      "portraitImage": "/images/satpal_solanki.jpg",
+      "quote": "If a pipe is not good enough for my own field, it does not leave our factory.",
+      "roleLabel": "A MESSAGE FROM THE FOUNDER",
+      "signature": "",
+      "signatureName": "Satpal Solanki",
+      "signatureType": "typed",
+      "socialLinks": {
+        "linkedin": "",
+        "twitter": "",
+        "email": ""
+      },
+      "status": "active",
+      "supportingImage": "/images/pipe_fittings_render.jpg",
+      "updatedAt": "2026-11-07T13:19:13.442Z"
+    },
+    {
       "_id": "6ae6fac4ed16d2e7ee6fa936",
       "id": "sukinder-solanki",
       "__v": 0,
       "closing": "Warm regards,",
       "companyName": "SOLANKI PIPES",
       "designation": "Founder",
-      "displayOrder": 1,
+      "displayOrder": 2,
       "greeting": "Dear Valued Customers, Partners and Well-wishers,",
       "headline": "Building a Stronger Tomorrow,",
       "headlineHighlight": "Metre by Metre",
       "name": "Sukinder Solanki",
       "paragraphs": [
-        "Since the inception of Solanki Pipes, our vision has been simple yet powerful — to deliver high-quality, durable and reliable piping solutions that support the infrastructure growth of our country. Over the years, your trust and continuous support have been the foundation of our journey.",
-        "We remain committed to manufacturing excellence, quality assurance and sustainable practices, while continually expanding our capabilities to meet the evolving needs of water supply, sewerage and irrigation projects across India.",
-        "As we look ahead, we aim to build a stronger, more sustainable future — one that is connected, resilient and driven by long-term value for our customers, communities and the nation."
+        "Since its inception, Solanki Pipes has pursued one clear vision: to deliver high-quality, durable and reliable HDPE piping solutions that strengthen India's water supply, sanitation and agricultural infrastructure. Your trust and continued support have been the foundation of that journey.",
+        "From our manufacturing plant in Fatehabad, Haryana, we supply BIS-licensed HDPE pipes to government departments, contractors and farmers across North India — from the canal commands of Rajasthan to the mountain terrain of Jammu & Kashmir and Ladakh. Every project strengthens our resolve to set a higher standard for quality, delivery and service.",
+        "As we look ahead, we are investing in capacity, testing capability and people to build a future that is connected, resilient and driven by long-term value for our customers, our communities and the nation."
       ],
       "portraitImage": "/images/sukinder_solanki.jpg",
       "quote": "A strong and reliable piping network builds a stronger nation.",
@@ -53,7 +85,71 @@
       },
       "status": "active",
       "supportingImage": "/images/pipe_fittings_render.jpg",
-      "updatedAt": "2026-11-01T08:50:19.877Z"
+      "updatedAt": "2026-11-07T12:56:55.030Z"
+    },
+    {
+      "_id": "6ae87fd9ed16d2e7ee75573a",
+      "id": "leader-1793621977578",
+      "__v": 0,
+      "closing": "With commitment,",
+      "companyName": "SOLANKI PIPES",
+      "designation": "Head Of Operations",
+      "displayOrder": 3,
+      "greeting": "Dear Valued Customers, Partners and Well-wishers,",
+      "headline": "Carrying the Founder's Vision,",
+      "headlineHighlight": "Into Every Pipeline We Lay",
+      "name": "Sachin Solanki",
+      "paragraphs": [
+        "Since its foundation in 2008, Solanki Pipes has been built on a commitment to quality and honest work. As Head of Operations, my role is to carry that founding vision into every stage of manufacturing at our plant in Fatehabad, Haryana.",
+        "My responsibility is to ensure that every HDPE pipe order we accept is fulfilled with precision and accountability. From raw material sourcing and extrusion process control to BIS-compliant testing and on-time dispatch, I remain closely involved in the details that determine what reaches our customers. We hold three active BIS licences — IS 4984:2016 for water supply, IS 14333:2022 for sewerage and IS 17425:2020 for sprinkler irrigation — and every pipe produced under those licences is held to the standard it carries.",
+        "As we expand our Fatehabad manufacturing plant and Bhiwani dispatch yard and take on larger government and private projects across Haryana, Punjab, Rajasthan, Delhi NCR and the Himalayan states, our operating principle remains unchanged: earn the customer's trust before we earn their order. I am grateful for the confidence you place in Solanki Pipes, and my team and I will continue to deserve it."
+      ],
+      "portraitImage": "/images/sachin_solanki.jpg",
+      "quote": "Every pipe that leaves our gate carries the Solanki name. We take that responsibility seriously.",
+      "roleLabel": "A MESSAGE FROM THE HEAD OF OPERATIONS",
+      "signature": "",
+      "signatureName": "Sachin Solanki",
+      "signatureType": "typed",
+      "socialLinks": {
+        "linkedin": "",
+        "twitter": "",
+        "email": ""
+      },
+      "status": "active",
+      "supportingImage": "/images/pipe_fittings_render.jpg",
+      "updatedAt": "2026-11-07T13:17:34.214Z"
+    },
+    {
+      "_id": "6ae98777ed16d2e7ee876e53",
+      "id": "leader-1793689463744",
+      "__v": 0,
+      "closing": "Warm regards,",
+      "companyName": "SOLANKI PIPES",
+      "designation": "Head of Quality",
+      "displayOrder": 4,
+      "greeting": "Dear Valued Customers, Engineers and Partners,",
+      "headline": "Tested Before It Travels,",
+      "headlineHighlight": "Trusted Wherever It's Laid",
+      "name": "Ravi Parmar",
+      "paragraphs": [
+        "At Solanki Pipes, quality is not a final checkpoint — it is engineered into every stage of HDPE pipe production at our plant in Fatehabad, Haryana. We manufacture under BIS licences for IS 4984:2016 (water supply), IS 14333:2022 (sewerage) and IS 17425:2020 (sprinkler irrigation), and every pipe is held to the standard it is meant to meet.",
+        "On the line, our operators check pipes throughout every shift for diameter, roundness, straightness and surface finish. A supervisor verifies their readings every hour, and the quality team audits them daily. No batch is cleared for dispatch until these records are signed off, and any pipe that falls short is marked and held back.",
+        "Lots for government projects are also inspected by departmental engineers and independent agencies such as CIPET and RITES. Every metre that leaves our gate carries our name — and with it, our promise to you."
+      ],
+      "portraitImage": "/images/Quality.jpeg",
+      "quote": "Once a pipe is buried, its quality is the only thing that speaks for us.",
+      "roleLabel": "A MESSAGE FROM THE QUALITY HEAD",
+      "signature": "",
+      "signatureName": "Ravi Parmar",
+      "signatureType": "typed",
+      "socialLinks": {
+        "linkedin": "",
+        "twitter": "",
+        "email": ""
+      },
+      "status": "active",
+      "supportingImage": "/images/pipe_fittings_render.jpg",
+      "updatedAt": "2026-11-07T12:57:37.798Z"
     }
   ],
   "actionCards": [
@@ -98,5 +194,5 @@
       "updatedAt": "2026-11-01T12:00:00.000Z"
     }
   ],
-  "updatedAt": "2026-11-01T08:50:19.880Z"
+  "updatedAt": "2026-11-29T13:03:23.191Z"
 }

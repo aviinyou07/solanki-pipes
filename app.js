@@ -3,7 +3,17 @@ const app = express();
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
-require('dotenv').config();
+const nodemailer = require('nodemailer');
+const dotenv = require('dotenv');
+const localEnvPath = path.join(__dirname, '.env');
+const parentEnvPath = path.join(__dirname, '..', '.env');
+if (fs.existsSync(localEnvPath)) {
+    dotenv.config({ path: localEnvPath });
+} else if (fs.existsSync(parentEnvPath)) {
+    dotenv.config({ path: parentEnvPath });
+} else {
+    dotenv.config();
+}
 const { mongoose, Project, Admin, Certification, Product, SiteSetting, FounderMessage, PageContent, Leader, LeadershipActionCard, LeadershipPageSetting, PopupSetting } = require('./db');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
@@ -16,7 +26,7 @@ mongoose.connection.once('open', async () => {
             const certsFilePath = path.join(__dirname, 'data', 'certifications.json');
             if (fs.existsSync(certsFilePath)) {
                 const rawCerts = fs.readFileSync(certsFilePath, 'utf8');
-                const certsData = JSON.parse(rawCerts);
+                const certsData = JSON.parse(rawCerts).map(({ _id, id, ...rest }) => rest);
                 await Certification.insertMany(certsData);
                 console.log('Successfully auto-seeded initial certifications');
             }
@@ -190,6 +200,7 @@ async function saveSiteSettings(updatedData) {
     try {
         const current = getDefaultSiteSettings();
         const merged = { ...current, ...updatedData };
+        delete merged.__v;
         const filePath = path.join(__dirname, 'data', 'site-settings.json');
         fs.writeFileSync(filePath, JSON.stringify(merged, null, 2), 'utf8');
 
@@ -199,7 +210,7 @@ async function saveSiteSettings(updatedData) {
         return merged;
     } catch (err) {
         console.error('Error saving SiteSettings:', err);
-        return updatedData;
+        throw err;
     }
 }
 
@@ -777,10 +788,11 @@ async function savePageContent(pageId, updatedData) {
                 pageId,
                 { data: allPages[pageId], updatedAt: new Date() },
                 { upsert: true, new: true }
-            );
+            ).maxTimeMS(2500);
         }
     } catch (e) {
         console.error(`Error writing page-content.json for ${pageId}:`, e);
+        throw e;
     }
 }
 
@@ -822,43 +834,36 @@ async function getCertificationsData() {
 
 async function addCertification(certData) {
     const certs = getDefaultCertifications();
-    certs.push(certData);
-    await syncCertificationsToFile(certs);
+    const record = { ...certData };
     if (mongoose.connection.readyState === 1) {
-        try {
-            await Certification.create(certData);
-        } catch (e) {
-            console.error('DB Error adding certification:', e.message);
-        }
+        const { _id, id, ...dbPayload } = record;
+        const created = await Certification.create(dbPayload);
+        record._id = created._id.toString();
+        record.id = record._id;
     }
+    certs.push(record);
+    await syncCertificationsToFile(certs);
+    return record;
 }
 
 async function updateCertification(id, updateData) {
     const certs = getDefaultCertifications();
-    const idx = certs.findIndex(c => (c._id === id || c.id === id));
+    const idx = certs.findIndex(c => (String(c._id) === String(id) || String(c.id) === String(id)));
     if (idx !== -1) {
         certs[idx] = { ...certs[idx], ...updateData };
         await syncCertificationsToFile(certs);
     }
-    if (mongoose.connection.readyState === 1) {
-        try {
-            await Certification.findByIdAndUpdate(id, updateData).maxTimeMS(2500);
-        } catch (e) {
-            console.error('DB Error updating certification:', e.message);
-        }
+    if (mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(id)) {
+        await Certification.findByIdAndUpdate(id, updateData).maxTimeMS(2500);
     }
 }
 
 async function deleteCertification(id) {
     let certs = getDefaultCertifications();
-    certs = certs.filter(c => (c._id !== id && c.id !== id));
+    certs = certs.filter(c => (String(c._id) !== String(id) && String(c.id) !== String(id)));
     await syncCertificationsToFile(certs);
-    if (mongoose.connection.readyState === 1) {
-        try {
-            await Certification.findByIdAndDelete(id).maxTimeMS(2500);
-        } catch (e) {
-            console.error('DB Error deleting certification:', e.message);
-        }
+    if (mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(id)) {
+        await Certification.findByIdAndDelete(id).maxTimeMS(2500);
     }
 }
 
@@ -1375,32 +1380,43 @@ app.get('/', async (req, res) => {
         const popupSettings = await getPopupSettings();
         let projects = [];
         try {
-            if (mongoose.connection.readyState === 1) {
-                const docs = await Project.find().sort({ order: 1, createdDate: -1 }).maxTimeMS(2500);
-                projects = docs.map(parseProject);
-            }
+            const docs = await getProjectsData();
+            projects = docs.map(parseProject);
         } catch (pe) {
             console.error('Home Page Projects Error:', pe);
+            projects = getDefaultProjects().map(parseProject);
         }
-        res.render('index', { title: 'Solanki Pipes — HDPE Pipe Manufacturer, Haryana', products, projects, pageData, popupSettings });
+        res.render('index', {
+            title: 'Solanki Pipes — HDPE & Sprinkler Pipe Manufacturer, Fatehabad (Haryana)',
+            metaDescription: 'BIS-licensed manufacturer of HDPE Pipes (IS 4984:2016, IS 14333:2022) and Quick-Coupled Sprinkler Pipes (IS 17425:2020) in Fatehabad, Haryana since 2008.',
+            canonicalPath: '/',
+            products, projects, pageData, popupSettings
+        });
     } catch (err) {
         console.error('Home Page Error:', err);
-        res.render('index', { title: 'Solanki Pipes — HDPE Pipe Manufacturer, Haryana', products: getDefaultProducts(), projects: [], pageData: getDefaultPageData('home'), popupSettings: getDefaultPopupSettings() });
+        res.render('index', {
+            title: 'Solanki Pipes — HDPE & Sprinkler Pipe Manufacturer, Fatehabad (Haryana)',
+            metaDescription: 'BIS-licensed manufacturer of HDPE Pipes (IS 4984:2016, IS 14333:2022) and Quick-Coupled Sprinkler Pipes (IS 17425:2020) in Fatehabad, Haryana since 2008.',
+            canonicalPath: '/',
+            products: getDefaultProducts(), projects: [], pageData: getDefaultPageData('home'), popupSettings: getDefaultPopupSettings()
+        });
     }
 });
 // Route for the about page
 app.get('/about', async (req, res) => {
+    const desc = 'Established in 2008, Solanki Industries (Solanki Pipes) manufactures BIS-licensed HDPE and sprinkler pipes at Fatehabad with a storage and dispatch yard in Bhiwani, Haryana.';
     try {
         const pageData = await getPageContent('about');
-        res.render('about', { title: 'About Solanki Industries', pageData });
+        res.render('about', { title: 'About Solanki Industries — Solanki Pipes', metaDescription: desc, canonicalPath: '/about', pageData });
     } catch (err) {
         console.error('About Page Error:', err);
-        res.render('about', { title: 'About Solanki Industries', pageData: getDefaultPageData('about') });
+        res.render('about', { title: 'About Solanki Industries — Solanki Pipes', metaDescription: desc, canonicalPath: '/about', pageData: getDefaultPageData('about') });
     }
 });
 
 // Route for Leadership Messages page
 app.get('/leadership-messages', async (req, res) => {
+    const desc = 'Messages from the founders and leadership team of Solanki Industries (Solanki Pipes) — driving BIS-compliant water infrastructure since 2008.';
     try {
         const leadershipData = await getLeadershipData();
         const pageTitle = (leadershipData.settings && leadershipData.settings.pageTitle)
@@ -1408,6 +1424,8 @@ app.get('/leadership-messages', async (req, res) => {
             : "Leadership Messages — Solanki Pipes";
         res.render('leadership-messages', {
             title: pageTitle,
+            metaDescription: desc,
+            canonicalPath: '/leadership-messages',
             data: leadershipData
         });
     } catch (err) {
@@ -1415,6 +1433,8 @@ app.get('/leadership-messages', async (req, res) => {
         const fallback = getDefaultLeadershipData();
         res.render('leadership-messages', {
             title: "Leadership Messages — Solanki Pipes",
+            metaDescription: desc,
+            canonicalPath: '/leadership-messages',
             data: fallback
         });
     }
@@ -1422,6 +1442,7 @@ app.get('/leadership-messages', async (req, res) => {
 
 // Route for founder message page (backward compatibility)
 app.get('/founder-message', async (req, res) => {
+    const desc = 'Founder and leadership letters from Solanki Industries (Solanki Pipes), Fatehabad, Haryana.';
     try {
         const leadershipData = await getLeadershipData();
         const pageTitle = (leadershipData.settings && leadershipData.settings.pageTitle)
@@ -1429,6 +1450,8 @@ app.get('/founder-message', async (req, res) => {
             : "Leadership Messages — Solanki Pipes";
         res.render('leadership-messages', {
             title: pageTitle,
+            metaDescription: desc,
+            canonicalPath: '/leadership-messages',
             data: leadershipData
         });
     } catch (err) {
@@ -1443,14 +1466,15 @@ app.get('/founder', (req, res) => {
 
 // Route for HDPE page
 app.get('/hdpe', async (req, res) => {
+    const desc = 'BIS-licensed HDPE Pipes under IS 4984:2016 (CM/L 9100182616) and IS 14333:2022 (CM/L 9100198114) in PE 80 & PE 100 grades, PN 2.5 to PN 10, manufactured by Solanki Pipes.';
     try {
         const product = await getProductById('hdpe');
         const products = await getProductsData();
-        res.render('hdpe', { title: 'HDPE Pipes (IS 4984) — Solanki Pipes', product, products });
+        res.render('hdpe', { title: 'HDPE Pipes (IS 4984 & IS 14333) — Solanki Pipes', metaDescription: desc, canonicalPath: '/hdpe', product, products });
     } catch (err) {
         console.error('HDPE Page Error:', err);
         const defaults = getDefaultProducts();
-        res.render('hdpe', { title: 'HDPE Pipes (IS 4984) — Solanki Pipes', product: defaults.find(p => p._id === 'hdpe') || null, products: defaults });
+        res.render('hdpe', { title: 'HDPE Pipes (IS 4984 & IS 14333) — Solanki Pipes', metaDescription: desc, canonicalPath: '/hdpe', product: defaults.find(p => p._id === 'hdpe') || null, products: defaults });
     }
 });
 
@@ -1462,16 +1486,32 @@ app.get('/hdpe-sewerage', (req, res) => {
     res.redirect('/hdpe');
 });
 
-// Route for Sprinkler page
-app.get(['/sprinkler', '/sprinkler-pipe'], async (req, res) => {
+app.get(['/pipe-calculator', '/hdpe-calculator', '/calculator'], (req, res) => {
+    res.render('pipe-calculator', {
+        title: 'HDPE Pipe Specification Calculator (IS 4984:2016) | Solanki Pipes',
+        metaDescription: 'Interactive IS 4984:2016 HDPE pipe calculator: select PE 63, PE 80, or PE 100, PN/SDR class, and outside diameter (16–2000 mm) for wall thickness, bore, weight, flow rate, and to-scale pipe section.',
+        canonicalPath: '/pipe-calculator'
+    });
+});
+
+// Route for Sprinkler page (supports English & Hindi via /sprinkler/hi or ?lang=hi)
+app.get(['/sprinkler', '/sprinkler-pipe', '/sprinkler/hi'], async (req, res) => {
+    const lang = (req.path.endsWith('/hi') || req.query.lang === 'hi') ? 'hi' : 'en';
+    const pageTitle = lang === 'hi'
+        ? 'एचडीपीई स्प्रिंकलर पाइप (IS 17425:2020) — सोलंकी पाइप्स'
+        : 'HDPE Sprinkler Pipes (IS 17425:2020) — Solanki Pipes';
+    const desc = lang === 'hi'
+        ? 'IS 17425:2020 (CM/L-9100289109) प्रमाणित क्विक-कपलर स्प्रिंकलर पाइप, Class 2 (0.32 MPa), 5 साल की गारंटी और सीधे फैक्ट्री से सप्लाई। किसान लाइन: 98128-77822।'
+        : 'BIS-licensed Quick-Coupled HDPE Sprinkler Pipes under IS 17425:2020 (CM/L-9100289109), Class 2 (0.32 MPa at 30 °C), OD 40–200 mm, 6 m lengths, with 5-year guarantee and direct-from-factory supply.';
+    const canonicalPath = lang === 'hi' ? '/sprinkler/hi' : '/sprinkler';
     try {
         const product = await getProductById('sprinkler');
         const products = await getProductsData();
-        res.render('sprinkler', { title: 'HDPE Sprinkler Pipes (IS 14151) — Solanki Pipes', product, products });
+        res.render('sprinkler', { title: pageTitle, metaDescription: desc, canonicalPath, product, products, lang });
     } catch (err) {
         console.error('Sprinkler Page Error:', err);
         const defaults = getDefaultProducts();
-        res.render('sprinkler', { title: 'HDPE Sprinkler Pipes (IS 14151) — Solanki Pipes', product: defaults.find(p => p._id === 'sprinkler') || null, products: defaults });
+        res.render('sprinkler', { title: pageTitle, metaDescription: desc, canonicalPath, product: defaults.find(p => p._id === 'sprinkler') || null, products: defaults, lang });
     }
 });
 
@@ -1491,10 +1531,11 @@ app.get(['/product/:id', '/products/:id'], async (req, res, next) => {
         if (!product) return next();
         const products = await getProductsData();
         const slug = (product.slug || product._id || '').toLowerCase();
+        const desc = product.shortDescription || product.heroSubtitle || `${product.name} manufactured by Solanki Pipes.`;
         if (slug.includes('sprinkler')) {
-            return res.render('sprinkler', { title: `${product.name} — Solanki Pipes`, product, products });
+            return res.render('sprinkler', { title: `${product.name} — Solanki Pipes`, metaDescription: desc, canonicalPath: `/product/${slug}`, product, products });
         }
-        return res.render('hdpe', { title: `${product.name} — Solanki Pipes`, product, products });
+        return res.render('hdpe', { title: `${product.name} — Solanki Pipes`, metaDescription: desc, canonicalPath: `/product/${slug}`, product, products });
     } catch (err) {
         next();
     }
@@ -1502,24 +1543,26 @@ app.get(['/product/:id', '/products/:id'], async (req, res, next) => {
 
 // Route for the quality page
 app.get('/quality', async (req, res) => {
+    const desc = 'In-house BIS testing laboratory, raw material verification (IS 2530), hydrostatic testing, and third-party inspection by CIPET & Shri Ram Lab at Solanki Pipes.';
     try {
-        const certifications = await Certification.find().sort({ createdDate: 1 });
+        const certifications = await getCertificationsData();
         const pageData = await getPageContent('quality');
-        res.render('quality', { title: 'Quality Assurance — Solanki Industries', certifications, pageData });
+        res.render('quality', { title: 'Quality Assurance — Solanki Industries', metaDescription: desc, canonicalPath: '/quality', certifications, pageData });
     } catch (err) {
         console.error('Error fetching certifications:', err);
-        res.render('quality', { title: 'Quality Assurance — Solanki Industries', certifications: [], pageData: getDefaultPageData('quality') });
+        res.render('quality', { title: 'Quality Assurance — Solanki Industries', metaDescription: desc, canonicalPath: '/quality', certifications: getDefaultCertifications(), pageData: getDefaultPageData('quality') });
     }
 });
 
 // Route for downloads page
 app.get('/downloads', async (req, res) => {
+    const desc = 'Download Solanki Pipes product catalogue, DHBVN empanelment certificate, and official compliance documentation.';
     try {
         const pageData = await getPageContent('downloads');
-        res.render('downloads', { title: 'Download Center — Solanki Industries', pageData });
+        res.render('downloads', { title: 'Download Center — Solanki Industries', metaDescription: desc, canonicalPath: '/downloads', pageData });
     } catch (err) {
         console.error('Downloads Page Error:', err);
-        res.render('downloads', { title: 'Download Center — Solanki Industries', pageData: getDefaultPageData('downloads') });
+        res.render('downloads', { title: 'Download Center — Solanki Industries', metaDescription: desc, canonicalPath: '/downloads', pageData: getDefaultPageData('downloads') });
     }
 });
 
@@ -1529,24 +1572,29 @@ app.get('/downloads', async (req, res) => {
 
 // Route for the projects listing page
 app.get('/projects', async (req, res) => {
+    const desc = 'Explore Solanki Pipes HDPE pipeline supplies across Rajasthan IGNP, J&K Jal Jeevan Mission, Leh Ladakh, Mega Food Park Ladhowal, and Haryana flood protection works.';
     try {
-        const docs = await Project.find().sort({ order: 1, createdDate: -1 });
+        const docs = await getProjectsData();
         const projects = docs.map(parseProject);
         const pageData = await getPageContent('projects');
-        res.render('projects', { title: 'Projects & Case Studies — Solanki Industries', projects, pageData });
+        res.render('projects', { title: 'Projects & Supply Record — Solanki Industries', metaDescription: desc, canonicalPath: '/projects', projects, pageData });
     } catch (err) {
         console.error('DB Error:', err);
-        res.render('projects', { title: 'Projects & Case Studies — Solanki Industries', projects: [], pageData: getDefaultPageData('projects') });
+        res.render('projects', { title: 'Projects & Supply Record — Solanki Industries', metaDescription: desc, canonicalPath: '/projects', projects: getDefaultProjects().map(parseProject), pageData: getDefaultPageData('projects') });
     }
 });
 
 // Route for project detail view
 app.get('/projects/:id', async (req, res) => {
     try {
-        const doc = await Project.findById(req.params.id);
-        if (!doc) return res.status(404).send('Project not found');
-        const project = parseProject(doc);
-        res.render('project-detail', { title: `${project.title} — Solanki Pipes`, project });
+        const project = await getProjectById(req.params.id);
+        if (!project) return res.status(404).send('Project not found');
+        res.render('project-detail', {
+            title: `${project.title} — Solanki Pipes`,
+            metaDescription: project.shortDescription || project.longDescription || project.title,
+            canonicalPath: `/projects/${project.id || project._id}`,
+            project
+        });
     } catch (err) {
         console.error('DB Error:', err);
         res.status(500).send('Server error');
@@ -1616,6 +1664,10 @@ app.get('/admin/logout', (req, res) => {
 
 // Auth middleware — protect all /admin/* routes below
 function requireAdmin(req, res, next) {
+    res.locals.adminFlash = {
+        saved: req.query && (req.query.saved === 'true' || req.query.saved === '1'),
+        error: req.query && req.query.error ? String(req.query.error) : ''
+    };
     if (req.session && req.session.admin) {
         return next();
     }
@@ -1737,10 +1789,10 @@ app.post('/admin/projects/add', upload.single('image'), async (req, res) => {
         };
 
         await addProject(newProject);
-        res.redirect('/admin/projects');
+        res.redirect('/admin/projects?saved=true');
     } catch (err) {
         console.error('Admin Add Project Error:', err);
-        res.status(500).send('Failed to add project: ' + err.message);
+        res.redirect('/admin/projects?error=' + encodeURIComponent(err.message || 'Failed to add project'));
     }
 });
 
@@ -1775,10 +1827,10 @@ app.post('/admin/projects/edit/:id', upload.single('image'), async (req, res) =>
         }
 
         await updateProject(req.params.id, updateData);
-        res.redirect('/admin/projects');
+        res.redirect('/admin/projects?saved=true');
     } catch (err) {
         console.error('Admin Update Project Error:', err);
-        res.status(500).send('Failed to update project: ' + err.message);
+        res.redirect('/admin/projects?error=' + encodeURIComponent(err.message || 'Failed to update project'));
     }
 });
 
@@ -1786,10 +1838,10 @@ app.post('/admin/projects/edit/:id', upload.single('image'), async (req, res) =>
 app.post('/admin/projects/delete/:id', async (req, res) => {
     try {
         await deleteProject(req.params.id);
-        res.redirect('/admin/projects');
+        res.redirect('/admin/projects?saved=true');
     } catch (err) {
         console.error('Admin Delete Project Error:', err);
-        res.status(500).send('Failed to delete project');
+        res.redirect('/admin/projects?error=' + encodeURIComponent(err.message || 'Failed to delete project'));
     }
 });
 
@@ -1817,7 +1869,7 @@ app.get('/admin/certifications/add', (req, res) => {
 app.get('/admin/certifications/edit/:id', async (req, res) => {
     try {
         const certs = await getCertificationsData();
-        const certification = certs.find(c => (c._id === req.params.id || c.id === req.params.id));
+        const certification = certs.find(c => (String(c._id) === String(req.params.id) || String(c.id) === String(req.params.id)));
         if (!certification) return res.status(404).send('Certification not found');
         res.render('admin-certification-form', { title: 'Edit Certification', certification, action: `/admin/certifications/edit/${certification._id || certification.id}`, activeTab: 'certifications' });
     } catch (err) {
@@ -1846,7 +1898,7 @@ app.post('/admin/certifications/add', upload.single('file'), async (req, res) =>
             createdDate: new Date()
         };
         await addCertification(newCert);
-        res.redirect('/admin/certifications');
+        res.redirect('/admin/certifications?saved=true');
     } catch (err) {
         console.error('Admin Add Cert Error:', err);
         res.redirect('/admin/certifications?error=' + encodeURIComponent(err.message));
@@ -1874,7 +1926,7 @@ app.post('/admin/certifications/edit/:id', upload.single('file'), async (req, re
         if (link !== undefined) updateData.link = link;
 
         await updateCertification(req.params.id, updateData);
-        res.redirect('/admin/certifications');
+        res.redirect('/admin/certifications?saved=true');
     } catch (err) {
         console.error('Admin Update Cert Error:', err);
         res.redirect('/admin/certifications?error=' + encodeURIComponent(err.message));
@@ -1885,7 +1937,7 @@ app.post('/admin/certifications/edit/:id', upload.single('file'), async (req, re
 app.post('/admin/certifications/delete/:id', async (req, res) => {
     try {
         await deleteCertification(req.params.id);
-        res.redirect('/admin/certifications');
+        res.redirect('/admin/certifications?saved=true');
     } catch (err) {
         console.error('Admin Delete Cert Error:', err);
         res.redirect('/admin/certifications?error=' + encodeURIComponent(err.message));
@@ -2007,10 +2059,10 @@ app.post('/admin/products/add', uploadProductImages, async (req, res) => {
             await Product.create(newProduct);
         }
         syncProductToFile(newProduct);
-        res.redirect('/admin/products');
+        res.redirect('/admin/products?saved=true');
     } catch (err) {
         console.error('DB Error:', err);
-        res.status(500).send('Failed to add product: ' + err.message);
+        res.redirect('/admin/products?error=' + encodeURIComponent(err.message || 'Failed to add product'));
     }
 });
 
@@ -2120,24 +2172,24 @@ app.post('/admin/products/edit/:id', uploadProductImages, async (req, res) => {
             animationFile,
             animationTitle: animationTitle !== undefined ? animationTitle : doc.animationTitle,
             animationSubtitle: animationSubtitle !== undefined ? animationSubtitle : doc.animationSubtitle,
-            features: (features && features.length > 0) ? features : (doc.features || []),
-            specifications: (specifications && specifications.length > 0) ? specifications : (doc.specifications || []),
-            applications: (applications && applications.length > 0) ? applications : (doc.applications || []),
+            features: (req.body.hasFeaturesField || (features && features.length > 0)) ? features : (doc.features || []),
+            specifications: (req.body.hasSpecsField || (specifications && specifications.length > 0)) ? specifications : (doc.specifications || []),
+            applications: (req.body.applications !== undefined) ? applications : (doc.applications || []),
             link: link || `/${lowerId}`,
             badge: badge !== undefined ? badge : doc.badge
         };
 
         if (mongoose.connection.readyState === 1 && doc._id) {
-            await Product.findByIdAndUpdate(doc._id, updatePayload, { new: true });
+            await Product.findByIdAndUpdate(doc._id, updatePayload, { new: true }).maxTimeMS(2500);
         }
 
         // Also sync update to data/products.json for persistent fallback
         syncProductToFile({ ...updatePayload, _id: doc._id || lowerId });
 
-        res.redirect('/admin/products');
+        res.redirect('/admin/products?saved=true');
     } catch (err) {
         console.error('DB Error:', err);
-        res.status(500).send('Failed to update product: ' + err.message);
+        res.redirect('/admin/products?error=' + encodeURIComponent(err.message || 'Failed to update product'));
     }
 });
 
@@ -2148,7 +2200,7 @@ app.post('/admin/products/delete/:id', async (req, res) => {
         if (mongoose.connection.readyState === 1) {
             await Product.deleteMany({
                 $or: [{ _id: req.params.id }, { _id: lowerId }, { _id: req.params.id.toUpperCase() }, { slug: lowerId }]
-            });
+            }).maxTimeMS(2500);
         }
         try {
             const productsFilePath = path.join(__dirname, 'data', 'products.json');
@@ -2160,9 +2212,10 @@ app.post('/admin/products/delete/:id', async (req, res) => {
         } catch (e) {
             console.error('Error removing product from json:', e.message);
         }
-        res.redirect('/admin/products');
+        res.redirect('/admin/products?saved=true');
     } catch (err) {
         console.error('DB Error:', err);
+        res.redirect('/admin/products?error=' + encodeURIComponent(err.message || 'Failed to delete product'));
     }
 });
 
@@ -2174,48 +2227,50 @@ app.post('/admin/products/delete/:id', async (req, res) => {
 app.get('/admin/settings', async (req, res) => {
     try {
         const settings = await getSiteSettings();
-        res.render('admin-settings', { title: 'Admin — Manage Site Media & Logos', settings, activeTab: 'settings' });
+        res.render('admin-settings', { title: 'Admin — Manage Site Media & Logos', settings, activeTab: 'settings', query: req.query || {} });
     } catch (err) {
         console.error('DB Error:', err);
-        res.status(500).send('Server error');
+        res.render('admin-settings', { title: 'Admin — Manage Site Media & Logos', settings: getDefaultSiteSettings(), activeTab: 'settings', query: { error: err.message } });
     }
 });
 
 // Admin: Handle site media settings POST
 app.post('/admin/settings', uploadSiteMedia, async (req, res) => {
     try {
-        let settings = await SiteSetting.findById('default');
-        if (!settings) {
-            settings = new SiteSetting({ _id: 'default' });
-        }
+        const existing = await getSiteSettings();
+        const currentObj = existing && existing.toObject ? existing.toObject() : { ...(existing || {}) };
+        delete currentObj._id;
+        delete currentObj.__v;
+
+        const updatedData = { ...currentObj };
 
         if (req.files) {
-            if (req.files['headerLogo']) settings.headerLogo = `/images/uploads/${req.files['headerLogo'][0].filename}`;
-            if (req.files['footerLogo']) settings.footerLogo = `/images/uploads/${req.files['footerLogo'][0].filename}`;
-            if (req.files['dhbvnEmpanelment']) settings.dhbvnEmpanelment = `/images/uploads/${req.files['dhbvnEmpanelment'][0].filename}`;
-            if (req.files['qualityBanner']) settings.qualityBanner = `/images/uploads/${req.files['qualityBanner'][0].filename}`;
-            if (req.files['cipetLogo']) settings.cipetLogo = `/images/uploads/${req.files['cipetLogo'][0].filename}`;
-            if (req.files['shriramlabLogo']) settings.shriramlabLogo = `/images/uploads/${req.files['shriramlabLogo'][0].filename}`;
-            if (req.files['collectionBanner']) settings.collectionBanner = `/images/uploads/${req.files['collectionBanner'][0].filename}`;
-            if (req.files['catalogPdf']) settings.catalogPdf = `/images/uploads/${req.files['catalogPdf'][0].filename}`;
+            if (req.files['headerLogo']) updatedData.headerLogo = `/images/uploads/${req.files['headerLogo'][0].filename}`;
+            if (req.files['footerLogo']) updatedData.footerLogo = `/images/uploads/${req.files['footerLogo'][0].filename}`;
+            if (req.files['dhbvnEmpanelment']) updatedData.dhbvnEmpanelment = `/images/uploads/${req.files['dhbvnEmpanelment'][0].filename}`;
+            if (req.files['qualityBanner']) updatedData.qualityBanner = `/images/uploads/${req.files['qualityBanner'][0].filename}`;
+            if (req.files['cipetLogo']) updatedData.cipetLogo = `/images/uploads/${req.files['cipetLogo'][0].filename}`;
+            if (req.files['shriramlabLogo']) updatedData.shriramlabLogo = `/images/uploads/${req.files['shriramlabLogo'][0].filename}`;
+            if (req.files['collectionBanner']) updatedData.collectionBanner = `/images/uploads/${req.files['collectionBanner'][0].filename}`;
+            if (req.files['catalogPdf']) updatedData.catalogPdf = `/images/uploads/${req.files['catalogPdf'][0].filename}`;
         }
 
         const { phone1, phone2, whatsapp, email, headOffice, manufacturingUnit, facebook, instagram, linkedin } = req.body;
-        if (phone1 !== undefined) settings.phone1 = phone1;
-        if (phone2 !== undefined) settings.phone2 = phone2;
-        if (whatsapp !== undefined) settings.whatsapp = whatsapp;
-        if (email !== undefined) settings.email = email;
-        if (headOffice !== undefined) settings.headOffice = headOffice;
-        if (manufacturingUnit !== undefined) settings.manufacturingUnit = manufacturingUnit;
-        if (facebook !== undefined) settings.facebook = facebook;
-        if (instagram !== undefined) settings.instagram = instagram;
-        if (linkedin !== undefined) settings.linkedin = linkedin;
+        if (phone1 !== undefined) updatedData.phone1 = phone1;
+        if (phone2 !== undefined) updatedData.phone2 = phone2;
+        if (whatsapp !== undefined) updatedData.whatsapp = whatsapp;
+        if (email !== undefined) updatedData.email = email;
+        if (headOffice !== undefined) updatedData.headOffice = headOffice;
+        if (manufacturingUnit !== undefined) updatedData.manufacturingUnit = manufacturingUnit;
+        if (facebook !== undefined) updatedData.facebook = facebook;
+        if (instagram !== undefined) updatedData.instagram = instagram;
+        if (linkedin !== undefined) updatedData.linkedin = linkedin;
 
-        await settings.save();
-        res.redirect('/admin/settings');
+        await saveSiteSettings(updatedData);
+        res.redirect('/admin/settings?saved=true');
     } catch (err) {
-        console.error('DB Error:', err);
-        res.status(500).send('Failed to update settings: ' + err.message);
+        console.error('Admin Settings Save Error:', err);
+        res.redirect('/admin/settings?error=' + encodeURIComponent(err.message || 'Failed to update settings'));
     }
 });
 
@@ -2647,10 +2702,10 @@ app.post('/admin/pages/home', upload.any(), async (req, res) => {
         };
 
         await savePageContent('home', updated);
-        res.redirect('/admin/pages/home');
+        res.redirect('/admin/pages/home?saved=true');
     } catch (err) {
         console.error('Save Home Content Error:', err);
-        res.redirect('/admin/pages/home');
+        res.redirect('/admin/pages/home?error=' + encodeURIComponent(err.message || 'Failed to save Home content'));
     }
 });
 
@@ -2710,10 +2765,10 @@ app.post('/admin/pages/about', upload.any(), async (req, res) => {
         };
 
         await savePageContent('about', updated);
-        res.redirect('/admin/pages/about');
+        res.redirect('/admin/pages/about?saved=true');
     } catch (err) {
         console.error('Save About Content Error:', err);
-        res.redirect('/admin/pages/about');
+        res.redirect('/admin/pages/about?error=' + encodeURIComponent(err.message || 'Failed to save About content'));
     }
 });
 
@@ -2755,10 +2810,10 @@ app.post('/admin/pages/contact', upload.none(), async (req, res) => {
         };
 
         await savePageContent('contact', updated);
-        res.redirect('/admin/pages/contact');
+        res.redirect('/admin/pages/contact?saved=true');
     } catch (err) {
         console.error('Save Contact Content Error:', err);
-        res.redirect('/admin/pages/contact');
+        res.redirect('/admin/pages/contact?error=' + encodeURIComponent(err.message || 'Failed to save Contact content'));
     }
 });
 
@@ -2806,10 +2861,10 @@ app.post('/admin/pages/quality', upload.any(), async (req, res) => {
         };
 
         await savePageContent('quality', updated);
-        res.redirect('/admin/pages/quality');
+        res.redirect('/admin/pages/quality?saved=true');
     } catch (err) {
         console.error('Save Quality Content Error:', err);
-        res.redirect('/admin/pages/quality');
+        res.redirect('/admin/pages/quality?error=' + encodeURIComponent(err.message || 'Failed to save Quality content'));
     }
 });
 
@@ -2860,10 +2915,10 @@ app.post('/admin/pages/downloads', upload.any(), async (req, res) => {
         };
 
         await savePageContent('downloads', updated);
-        res.redirect('/admin/pages/downloads');
+        res.redirect('/admin/pages/downloads?saved=true');
     } catch (err) {
         console.error('Save Downloads Content Error:', err);
-        res.redirect('/admin/pages/downloads');
+        res.redirect('/admin/pages/downloads?error=' + encodeURIComponent(err.message || 'Failed to save Downloads content'));
     }
 });
 
@@ -2918,10 +2973,10 @@ app.post('/admin/pages/farmers-fair', upload.any(), async (req, res) => {
         };
 
         await savePageContent('farmersFair', updated);
-        res.redirect('/admin/pages/farmers-fair');
+        res.redirect('/admin/pages/farmers-fair?saved=true');
     } catch (err) {
         console.error('Save Farmers Fair Content Error:', err);
-        res.redirect('/admin/pages/farmers-fair');
+        res.redirect('/admin/pages/farmers-fair?error=' + encodeURIComponent(err.message || 'Failed to save Farmers Fair content'));
     }
 });
 
@@ -2961,52 +3016,239 @@ app.post('/admin/pages/vendor-empanelment', upload.none(), async (req, res) => {
         };
 
         await savePageContent('vendorEmpanelment', updated);
-        res.redirect('/admin/pages/vendor-empanelment');
+        res.redirect('/admin/pages/vendor-empanelment?saved=true');
     } catch (err) {
         console.error('Save Vendor Empanelment Content Error:', err);
-        res.redirect('/admin/pages/vendor-empanelment');
+        res.redirect('/admin/pages/vendor-empanelment?error=' + encodeURIComponent(err.message || 'Failed to save Vendor Empanelment content'));
     }
 });
 
 // Route for the Farmers' Fair CSR Event page
 app.get('/farmers-fair', async (req, res) => {
+    const desc = 'Solanki Industries (Solanki Pipes) Farmers’ Fair & Agricultural Exhibition outreach supporting sustainable micro-irrigation in Haryana.';
     try {
         const pageData = await getPageContent('farmersFair');
-        res.render('farmers-fair', { title: 'Farmers’ Fair & Agricultural Exhibition Sponsorship — Solanki Pipes', pageData });
+        res.render('farmers-fair', { title: 'Farmers’ Fair & Agricultural Exhibition Sponsorship — Solanki Pipes', metaDescription: desc, canonicalPath: '/farmers-fair', pageData });
     } catch (err) {
         console.error('Farmers Fair Error:', err);
-        res.render('farmers-fair', { title: 'Farmers’ Fair & Agricultural Exhibition Sponsorship — Solanki Pipes', pageData: getDefaultPageData('farmersFair') });
+        res.render('farmers-fair', { title: 'Farmers’ Fair & Agricultural Exhibition Sponsorship — Solanki Pipes', metaDescription: desc, canonicalPath: '/farmers-fair', pageData: getDefaultPageData('farmersFair') });
     }
 });
 
 // Route for the contact page
 app.get('/contact', async (req, res) => {
+    const desc = 'Contact Solanki Industries (Solanki Pipes) in Fatehabad & Bhiwani, Haryana for HDPE and Sprinkler pipe quotations, tenders, and bulk supply.';
     try {
         const pageData = await getPageContent('contact');
-        res.render('contact', { title: 'Contact Solanki Industries', pageData });
+        res.render('contact', { title: 'Contact & Request a Quote — Solanki Pipes', metaDescription: desc, canonicalPath: '/contact', pageData });
     } catch (err) {
         console.error('Contact Page Error:', err);
-        res.render('contact', { title: 'Contact Solanki Industries', pageData: getDefaultPageData('contact') });
+        res.render('contact', { title: 'Contact & Request a Quote — Solanki Pipes', metaDescription: desc, canonicalPath: '/contact', pageData: getDefaultPageData('contact') });
     }
 });
 
+// Helper: create Nodemailer transporter from env vars if configured
+function createMailTransporter() {
+    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+        return nodemailer.createTransport({
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT) || 587,
+            secure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT) === 465,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        });
+    }
+    if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
+        return nodemailer.createTransport({
+            service: 'gmail',
+            auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }
+        });
+    }
+    return null;
+}
+
+// Public API: Handle Contact / Quote Request submission
+const handleEnquirySubmission = async (req, res) => {
+    try {
+        const b = req.body || {};
+        const fullName = String(b.fullName || b.FullName || '').trim();
+        const company = String(b.company || b.Company || '').trim();
+        const designation = String(b.designation || b.Designation || '').trim();
+        const mobile = String(b.mobile || b.Mobile || '').trim();
+        const email = String(b.email || b.Email || '').trim();
+        const enquiryType = String(b.enquiryType || b.EnquiryType || 'Quotation').trim();
+        const pipeSize = String(b.pipeSize || b.PipeSize || '').trim();
+        const peGrade = String(b.peGrade || b.PEGrade || '').trim();
+        const pressureRating = String(b.pressureRating || b.PressureRating || '').trim();
+        const quantity = String(b.quantity || b.Quantity || '').trim();
+        const deliveryLocation = String(b.deliveryLocation || b.DeliveryLocation || '').trim();
+        const projectDetails = String(b.projectDetails || b.ProjectDetails || '').trim();
+        const message = String(b.message || b.Message || '').trim();
+
+        if (!fullName || !mobile || !email) {
+            return res.status(400).json({ success: false, message: 'Full name, mobile number, and email are required.' });
+        }
+
+        const contactPage = await getPageContent('contact').catch(() => getDefaultPageData('contact'));
+        const siteSettings = await getSiteSettings().catch(() => getDefaultSiteSettings());
+        const recipientEmail = (contactPage && contactPage.recipientEmail) || (siteSettings && siteSettings.email) || 'sales@solankipipes.com';
+
+        const enquiryRecord = {
+            id: 'enq-' + Date.now(),
+            fullName,
+            company,
+            designation,
+            mobile,
+            email,
+            enquiryType,
+            pipeSize,
+            peGrade,
+            pressureRating,
+            quantity,
+            deliveryLocation,
+            projectDetails,
+            message,
+            recipientEmail,
+            createdAt: new Date().toISOString()
+        };
+
+        // Persist enquiry locally so no lead is lost even if SMTP is not configured
+        try {
+            const enquiriesPath = path.join(__dirname, 'data', 'enquiries.json');
+            let existing = [];
+            if (fs.existsSync(enquiriesPath)) {
+                try { existing = JSON.parse(fs.readFileSync(enquiriesPath, 'utf8')); } catch (e) { existing = []; }
+            }
+            if (!Array.isArray(existing)) existing = [];
+            existing.push(enquiryRecord);
+            fs.writeFileSync(enquiriesPath, JSON.stringify(existing, null, 2), 'utf8');
+        } catch (fileErr) {
+            console.error('Could not write enquiries.json:', fileErr.message);
+        }
+
+        let emailed = false;
+        const transporter = createMailTransporter();
+        if (transporter) {
+            try {
+                const fromAddr = process.env.SMTP_FROM || process.env.SMTP_USER || process.env.GMAIL_USER || recipientEmail;
+                const lines = [
+                    `New ${enquiryType} Request — Solanki Pipes Website`,
+                    `--------------------------------------------------`,
+                    `Name: ${fullName}`,
+                    company ? `Company: ${company}` : null,
+                    designation ? `Designation: ${designation}` : null,
+                    `Mobile: ${mobile}`,
+                    `Email: ${email}`,
+                    pipeSize ? `Pipe Size (OD): ${pipeSize}` : null,
+                    peGrade ? `PE Grade: ${peGrade}` : null,
+                    pressureRating ? `PN / SDR Rating: ${pressureRating}` : null,
+                    quantity ? `Quantity: ${quantity}` : null,
+                    deliveryLocation ? `Delivery Location: ${deliveryLocation}` : null,
+                    projectDetails ? `Project / Details: ${projectDetails}` : null,
+                    message ? `Message: ${message}` : null
+                ].filter(Boolean).join('\n');
+
+                await transporter.sendMail({
+                    from: `"Solanki Pipes Website" <${fromAddr}>`,
+                    to: recipientEmail,
+                    replyTo: email,
+                    subject: `[${enquiryType}] ${fullName}${pipeSize ? ' — ' + pipeSize : ''}${deliveryLocation ? ' (' + deliveryLocation + ')' : ''}`,
+                    text: lines
+                });
+                emailed = true;
+            } catch (mailErr) {
+                console.error('Nodemailer send error:', mailErr.message);
+            }
+        } else {
+            console.warn('Enquiry saved locally; SMTP credentials are not configured in .env.');
+        }
+
+        return res.json({
+            success: true,
+            emailed,
+            recipientEmail,
+            message: emailed
+                ? `Your request has been emailed to ${recipientEmail}.`
+                : `Your request has been logged for ${recipientEmail}.`
+        });
+    } catch (err) {
+        console.error('Enquiry API error:', err);
+        return res.status(500).json({ success: false, message: 'Could not process your request. Please try again or contact us on WhatsApp.' });
+    }
+};
+app.post('/api/enquiry', handleEnquirySubmission);
+app.post('/contact', handleEnquirySubmission);
+
 // Route for vendor empanelment page
 app.get('/vendor-empanelment', async (req, res) => {
+    const desc = 'Government empanelments (DHBVN List-II Sl. No. 62) and supply record of Solanki Industries (Solanki Pipes) across North India.';
     try {
         const pageData = await getPageContent('vendorEmpanelment');
-        res.render('vendor-empanelment', { title: 'Vendor Empanelment — Solanki Industries', pageData });
+        res.render('vendor-empanelment', { title: 'Empanelments & Supply Record — Solanki Industries', metaDescription: desc, canonicalPath: '/vendor-empanelment', pageData });
     } catch (err) {
         console.error('Vendor Empanelment Error:', err);
-        res.render('vendor-empanelment', { title: 'Vendor Empanelment — Solanki Industries', pageData: getDefaultPageData('vendorEmpanelment') });
+        res.render('vendor-empanelment', { title: 'Empanelments & Supply Record — Solanki Industries', metaDescription: desc, canonicalPath: '/vendor-empanelment', pageData: getDefaultPageData('vendorEmpanelment') });
     }
 });
 
 app.get('/privacy', (req, res) => {
-    res.render('privacy', { title: 'Privacy Policy — Solanki Industries' });
+    res.render('privacy', {
+        title: 'Privacy Policy — Solanki Industries',
+        metaDescription: 'Privacy policy for Solanki Industries (Solanki Pipes) website and customer enquiries.',
+        canonicalPath: '/privacy'
+    });
 });
 
 app.get('/terms', (req, res) => {
-    res.render('terms', { title: 'Terms & Conditions — Solanki Industries' });
+    res.render('terms', {
+        title: 'Terms & Conditions — Solanki Industries',
+        metaDescription: 'Terms of use for Solanki Industries (Solanki Pipes) website and product specifications.',
+        canonicalPath: '/terms'
+    });
+});
+
+// SEO: robots.txt and dynamic sitemap.xml
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    res.send([
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin/',
+        'Disallow: /api/',
+        'Sitemap: https://www.solankipipes.com/sitemap.xml'
+    ].join('\n'));
+});
+
+app.get('/sitemap.xml', async (req, res) => {
+    const base = 'https://www.solankipipes.com';
+    const staticPaths = [
+        '/',
+        '/about',
+        '/leadership-messages',
+        '/hdpe',
+        '/pipe-calculator',
+        '/sprinkler',
+        '/sprinkler/hi',
+        '/projects',
+        '/quality',
+        '/downloads',
+        '/vendor-empanelment',
+        '/farmers-fair',
+        '/contact',
+        '/privacy',
+        '/terms'
+    ];
+    let projectPaths = [];
+    try {
+        const docs = await getProjectsData();
+        projectPaths = docs.map(p => `/projects/${p._id || p.id}`).filter(Boolean);
+    } catch (e) {
+        projectPaths = [];
+    }
+    const allPaths = Array.from(new Set([...staticPaths, ...projectPaths]));
+    const escapeXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const urls = allPaths.map(p => `  <url><loc>${escapeXml(base + p)}</loc></url>`).join('\n');
+    res.type('application/xml');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 });
 
 // ==========================================
@@ -3055,7 +3297,7 @@ app.post('/admin/popup', uploadPopupMedia, async (req, res) => {
         if (req.files && (req.files.popupImage || req.files.image)) {
             const uploadedFile = (req.files.popupImage && req.files.popupImage[0]) || (req.files.image && req.files.image[0]);
             if (uploadedFile && uploadedFile.filename) {
-                resolvedImage = `/uploads/${uploadedFile.filename}`;
+                resolvedImage = `/images/uploads/${uploadedFile.filename}`;
             }
         } else if (body.imageUrl && typeof body.imageUrl === 'string' && body.imageUrl.trim() !== '') {
             resolvedImage = body.imageUrl.trim();
@@ -3110,7 +3352,7 @@ app.post('/api/popup', uploadPopupMedia, async (req, res) => {
         if (req.files && (req.files.popupImage || req.files.image)) {
             const uploadedFile = (req.files.popupImage && req.files.popupImage[0]) || (req.files.image && req.files.image[0]);
             if (uploadedFile && uploadedFile.filename) {
-                resolvedImage = `/uploads/${uploadedFile.filename}`;
+                resolvedImage = `/images/uploads/${uploadedFile.filename}`;
             }
         } else if (body.imageUrl && typeof body.imageUrl === 'string' && body.imageUrl.trim() !== '') {
             resolvedImage = body.imageUrl.trim();

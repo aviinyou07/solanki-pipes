@@ -11,16 +11,55 @@
     <title>
         <%= title %>
     </title>
-    <meta name="description"
-        content="Solanki Industries is a BIS-Licensed (IS 4984:2016) manufacturer of high-quality HDPE pipes in Haryana.">
+    <%
+        const seoDesc = (typeof metaDescription !== 'undefined' && metaDescription)
+            ? metaDescription
+            : 'Solanki Industries (Solanki Pipes) is a BIS-licensed HDPE & Sprinkler pipe manufacturer in Fatehabad, Haryana (IS 4984:2016, IS 14333:2022, IS 17425:2020).';
+        const seoCanonical = (typeof canonicalPath !== 'undefined' && canonicalPath)
+            ? ('https://www.solankipipes.com' + canonicalPath)
+            : '';
+    %>
+    <meta name="description" content="<%= seoDesc %>">
+    <% if (seoCanonical) { %>
+    <link rel="canonical" href="<%= seoCanonical %>">
+    <meta property="og:url" content="<%= seoCanonical %>">
+    <% } %>
     <meta property="og:title" content="<%= title %>">
-    <meta property="og:description"
-        content="Solanki Industries is a BIS-Licensed (IS 4984:2016) manufacturer of high-quality HDPE pipes in Haryana.">
+    <meta property="og:description" content="<%= seoDesc %>">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<%= title %>">
-    <meta name="twitter:description"
-        content="Solanki Industries is a BIS-Licensed (IS 4984:2016) manufacturer of high-quality HDPE pipes in Haryana.">
+    <meta name="twitter:description" content="<%= seoDesc %>">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Solanki Industries",
+      "alternateName": "Solanki Pipes",
+      "url": "https://www.solankipipes.com",
+      "email": "<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.email) ? siteSettings.email : 'sales@solankipipes.com' %>",
+      "telephone": [
+        "+91-<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.phone1) ? siteSettings.phone1.replace(/[^0-9]/g, '') : '9992177822' %>",
+        "+91-<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.phone2) ? siteSettings.phone2.replace(/[^0-9]/g, '') : '9466458070' %>"
+      ],
+      "foundingDate": "2008",
+      "description": "BIS-licensed manufacturer of HDPE Pipes (IS 4984:2016, IS 14333:2022) and HDPE Sprinkler Pipes (IS 17425:2020) in Fatehabad, Haryana.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Fatehabad Road, Mehuwala",
+        "addressLocality": "Fatehabad",
+        "addressRegion": "Haryana",
+        "postalCode": "125053",
+        "addressCountry": "IN"
+      },
+      "areaServed": ["Haryana", "Punjab", "Rajasthan", "Jammu & Kashmir", "Ladakh", "Delhi NCR"],
+      "sameAs": [
+        "<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.facebook) ? siteSettings.facebook : 'https://facebook.com/solankipipes' %>",
+        "<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.instagram) ? siteSettings.instagram : 'https://instagram.com/solankipipes' %>",
+        "<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.linkedin) ? siteSettings.linkedin : 'https://linkedin.com/company/solanki-pipes' %>"
+      ]
+    }
+    </script>
     <style>
         body {
             font-family: 'Montserrat', sans-serif;
@@ -100,11 +139,12 @@
                 </button>
 
                 <div
-                    class="absolute left-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 bg-white shadow-lg rounded-md py-2 border border-gray-100">
+                    class="absolute left-0 mt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 bg-white shadow-lg rounded-md py-2 border border-gray-100">
                     <a href="/hdpe" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium text-xs">HDPE
                         Water Pipe</a>
                     <a href="/sprinkler" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium text-xs">Sprinkler
                         Pipe</a>
+                    <a href="/pipe-calculator" class="block px-4 py-3 text-blue-700 hover:bg-blue-50 font-semibold text-xs border-t border-gray-100">HDPE Pipe Calculator</a>
                 </div>
             </div>
 
@@ -153,11 +193,11 @@
 
                 <div id="products-list"
                     class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-gray-50 rounded-lg">
-                    <div class="flex flex-col space-y-8 p-4">
+                    <div class="flex flex-col space-y-6 p-4">
                         <a href="/hdpe" class="text-xs font-semibold text-gray-600 hover:text-blue-600">HDPE Water
                             Pipe</a>
                         <a href="/sprinkler" class="text-xs font-semibold text-gray-600 hover:text-blue-600">Sprinkler Pipe</a>
-                    
+                        <a href="/pipe-calculator" class="text-xs font-bold text-blue-700 hover:text-blue-800">HDPE Pipe Calculator</a>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,17 @@
-require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
+const dotenv = require('dotenv');
+
+const localEnvPath = path.join(__dirname, '.env');
+const parentEnvPath = path.join(__dirname, '..', '.env');
+if (fs.existsSync(localEnvPath)) {
+    dotenv.config({ path: localEnvPath });
+} else if (fs.existsSync(parentEnvPath)) {
+    dotenv.config({ path: parentEnvPath });
+} else {
+    dotenv.config();
+}
+
 const mongoose = require('mongoose');
 const dns = require('dns');
 

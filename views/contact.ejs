@@ -37,7 +37,7 @@
 
                     <div class="pt-3 border-t border-slate-100">
                         <span class="text-[10px] uppercase font-bold text-blue-700 tracking-wider block mb-1">
-                            <%= (typeof pageData !== 'undefined' && pageData && pageData.manufacturingTitle) ? pageData.manufacturingTitle : 'Manufacturing Unit' %>
+                            <%= (typeof pageData !== 'undefined' && pageData && pageData.manufacturingTitle) ? pageData.manufacturingTitle : 'Storage & Dispatch Yard' %>
                         </span>
                         <p class="text-slate-600 leading-relaxed">
                             <%- (typeof pageData !== 'undefined' && pageData && pageData.manufacturingAddress) ? pageData.manufacturingAddress.replace(/\n/g, '<br>') : 'Khasra No. 115//2/2, Sarsa Ghoghra,<br>Bhiwani, Haryana 127021' %>
@@ -143,8 +143,8 @@
                 <%= (typeof pageData !== 'undefined' && pageData && pageData.formSubheading) ? pageData.formSubheading : 'Reach out to discuss custom specifications, bulk quotations, or project tenders.' %>
             </p>
 
-            <form
-                class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 bg-white p-8 md:p-12 rounded-3xl border border-gray-100 shadow-sm relative">
+            <form id="enquiryForm" action="/api/enquiry" method="POST"
+                class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 bg-white p-8 md:p-12 rounded-3xl border border-gray-100 shadow-sm relative">
                 <div class="relative">
                     <input type="text" name="FullName" required placeholder="FULL NAME *"
                         class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent">
@@ -167,7 +167,7 @@
                 </div>
                 <div class="relative">
                     <select name="EnquiryType" required
-                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs text-gray-400 bg-transparent">
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs text-gray-600 bg-transparent">
                         <option value="" disabled selected>ENQUIRY TYPE *</option>
                         <option value="Quotation">Quotation</option>
                         <option value="Vendor Empanelment">Vendor Empanelment</option>
@@ -175,12 +175,51 @@
                         <option value="Other">Other</option>
                     </select>
                 </div>
+
+                <!-- Structured Quote Request Fields -->
+                <div class="relative">
+                    <input type="text" name="PipeSize" placeholder="PIPE SIZE / OD (E.G. 110 MM, 200 MM)"
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent">
+                </div>
+                <div class="relative">
+                    <select name="PEGrade"
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs text-gray-600 bg-transparent">
+                        <option value="">PE GRADE (OPTIONAL)</option>
+                        <option value="PE 100">PE 100</option>
+                        <option value="PE 80">PE 80</option>
+                        <option value="PE 63">PE 63</option>
+                        <option value="Sprinkler (IS 17425:2020)">Sprinkler (IS 17425:2020)</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <select name="PressureRating"
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs text-gray-600 bg-transparent">
+                        <option value="">PN / SDR RATING (OPTIONAL)</option>
+                        <option value="PN 2.5">PN 2.5</option>
+                        <option value="PN 3.2">PN 3.2</option>
+                        <option value="PN 4">PN 4</option>
+                        <option value="PN 5">PN 5</option>
+                        <option value="PN 6">PN 6</option>
+                        <option value="PN 8">PN 8</option>
+                        <option value="PN 10">PN 10</option>
+                        <option value="Class 2 (0.32 MPa at 30 °C)">Class 2 (0.32 MPa — Sprinkler)</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <input type="text" name="Quantity" placeholder="QUANTITY (METRES / NOS / MT)"
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent">
+                </div>
                 <div class="md:col-span-2 relative">
-                    <textarea name="ProjectDetails" required placeholder="PROJECT / PIPE SIZE / QUANTITY *" rows="3"
+                    <input type="text" name="DeliveryLocation" placeholder="DELIVERY LOCATION (CITY / DISTRICT / STATE)"
+                        class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent">
+                </div>
+
+                <div class="md:col-span-2 relative">
+                    <textarea name="ProjectDetails" required placeholder="PROJECT / APPLICATION DETAILS *" rows="2"
                         class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent resize-none"></textarea>
                 </div>
                 <div class="md:col-span-2 relative">
-                    <textarea name="Message" placeholder="MESSAGE" rows="3"
+                    <textarea name="Message" placeholder="ADDITIONAL MESSAGE / NOTES" rows="2"
                         class="w-full border-b border-gray-300 py-4 px-4 focus:outline-none focus:border-blue-500 text-xs placeholder-gray-400 bg-transparent resize-none"></textarea>
                 </div>
 
@@ -245,29 +284,70 @@
 
         <!-- Submission Modal Handler -->
         <script>
-            document.querySelector('form').addEventListener('submit', function (e) {
+            document.getElementById('enquiryForm').addEventListener('submit', async function (e) {
                 e.preventDefault();
+                const form = this;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const origBtnHtml = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="text-[12px] font-bold uppercase tracking-wider">Submitting...</span>';
 
-                // Show a premium glassmorphism success modal
-                const modal = document.createElement('div');
-                modal.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 transition-all duration-300';
-                modal.innerHTML = `
-                    <div class="bg-white p-8 rounded-3xl max-w-md w-full mx-4 shadow-2xl border border-gray-100 text-center transform scale-95 transition-all duration-300">
-                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                            </svg>
+                const formData = new FormData(form);
+                const payload = Object.fromEntries(formData.entries());
+
+                try {
+                    const res = await fetch('/api/enquiry', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.message || 'Submission failed.');
+                    }
+
+                    const recipient = data.recipientEmail || 'sales@solankipipes.com';
+                    const mailSubject = encodeURIComponent(`[${payload.EnquiryType || 'Quote'}] ${payload.FullName} — ${payload.PipeSize || 'HDPE/Sprinkler'}`);
+                    const mailBody = encodeURIComponent(
+                        `Name: ${payload.FullName}\nCompany: ${payload.Company || '-'}\nMobile: ${payload.Mobile}\nEmail: ${payload.Email}\n` +
+                        `Pipe Size: ${payload.PipeSize || '-'}\nPE Grade: ${payload.PEGrade || '-'}\nPN / SDR: ${payload.PressureRating || '-'}\n` +
+                        `Quantity: ${payload.Quantity || '-'}\nDelivery Location: ${payload.DeliveryLocation || '-'}\n\n` +
+                        `Details: ${payload.ProjectDetails || ''}\nMessage: ${payload.Message || ''}`
+                    );
+                    const mailtoHref = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
+
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 transition-all duration-300';
+                    modal.innerHTML = `
+                        <div class="bg-white p-8 rounded-3xl max-w-md w-full mx-4 shadow-2xl border border-gray-100 text-center transform scale-95 transition-all duration-300">
+                            <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Enquiry Received!</h3>
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+                                ${data.emailed
+                                    ? `Thank you. Your quote request has been emailed directly to <strong class="text-blue-600">${recipient}</strong>. Our sales team will respond shortly.`
+                                    : `Thank you. Your quote request has been saved for <strong class="text-blue-600">${recipient}</strong>. You can also send it directly via your email app or WhatsApp below.`}
+                            </p>
+                            <div class="space-y-2.5">
+                                ${!data.emailed ? `<a href="${mailtoHref}" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition-colors text-xs uppercase tracking-wider">Send via Email App</a>` : ''}
+                                <button onclick="this.closest('.fixed').remove()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition-colors shadow-lg shadow-blue-500/20">Close</button>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Enquiry Submitted!</h3>
-                        <p class="text-sm text-gray-600 mb-6 leading-relaxed">Thank you. An automatic acknowledgement has been sent to your email, and our sales team will connect with you at <strong class="text-blue-600"><%= (typeof pageData !== 'undefined' && pageData && pageData.recipientEmail) ? pageData.recipientEmail : 'sales@solankipipes.com' %></strong> shortly.</p>
-                        <button onclick="this.closest('.fixed').remove()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition-colors shadow-lg shadow-blue-500/20">Close</button>
-                    </div>
-                `;
-                document.body.appendChild(modal);
-                setTimeout(() => {
-                    modal.querySelector('.transform').classList.remove('scale-95');
-                }, 10);
-                this.reset();
+                    `;
+                    document.body.appendChild(modal);
+                    setTimeout(() => {
+                        modal.querySelector('.transform').classList.remove('scale-95');
+                    }, 10);
+                    form.reset();
+                } catch (err) {
+                    alert(err.message || 'Could not submit enquiry. Please try again or contact us on WhatsApp.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origBtnHtml;
+                }
             });
         </script>
     </main>

@@ -128,6 +128,11 @@
                                 </svg>
                                 <span>Download Brochure</span>
                             </a>
+
+                            <a href="/pipe-calculator"
+                                class="inline-flex items-center gap-2 bg-white hover:bg-sky-50 border border-sky-200 text-[#0369a1] text-sm sm:text-base font-bold px-6 py-3.5 sm:py-4 rounded-xl shadow-sm transition-all duration-300">
+                                <span>HDPE Pipe Calculator</span>
+                            </a>
                         </div>
                     </div>
 
@@ -187,9 +192,9 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight"><%= (typeof product !== 'undefined' && product && product.standards) ? product.standards : 'IS 4984:2016' %>
+                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">IS 4984:2016
                                 </h3>
-                                <p class="text-sm font-bold text-[#0284c7]"><%= (typeof product !== 'undefined' && product && product.name) ? product.name : 'HDPE Pipes for Water Supply' %></p>
+                                <p class="text-sm font-bold text-[#0284c7]">HDPE Pipes for Water Supply</p>
                             </div>
                         </div>
 
@@ -233,7 +238,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span><strong>PE 80:</strong> DN 200-500 (PN 2.5-4) · <strong>PE 100:</strong> DN 75-500 (PN 3.2-4) &amp; DN 63-1000 (PN 5-10)</span>
+                                    <span>Sizes: <strong><%= (typeof product !== 'undefined' && product && product.sizeRange) ? product.sizeRange : '20 mm to 1000 mm OD' %></strong></span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="currentColor"
@@ -242,8 +247,8 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span>Multiple pressure ratings: <%= (typeof product !=='undefined' && product &&
-                                            product.pressureRating) ? product.pressureRating : 'PN 2.5 to PN 16' %>
+                                    <span>Pressure Ratings: <strong><%= (typeof product !=='undefined' && product &&
+                                            product.pressureRating) ? product.pressureRating : 'PN 2.5 to PN 10' %></strong>
                                     </span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
@@ -343,7 +348,7 @@
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    <span><%= (typeof product !== 'undefined' && product && product.sizeRange) ? ('Sizes: ' + product.sizeRange) : 'Sizes up to DN 1000 mm' %></span>
+                                    <span><strong>PE 80:</strong> DN 200-500 (PN 2.5-4) · <strong>PE 100:</strong> DN 75-500 (PN 3.2-4) and DN 63-1000 (PN 5-10)</span>
                                 </div>
                                 <div class="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
                                     <svg class="w-4 h-4 text-[#0369a1] shrink-0 mt-0.5" fill="currentColor"
@@ -496,9 +501,15 @@
                                     || 'IS 4984:2016 / IS 14333' %>.
                             </p>
                         </div>
-                        <div
-                            class="bg-sky-50 text-[#0284c7] font-extrabold text-xs px-4 py-2 rounded-xl border border-sky-200/80 shadow-sm shrink-0">
-                            <%= product.sizeRange || '20 mm – 1000 mm OD' %>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <div
+                                class="bg-sky-50 text-[#0284c7] font-extrabold text-xs px-4 py-2 rounded-xl border border-sky-200/80 shadow-sm">
+                                <%= product.sizeRange || '20 mm – 1000 mm OD' %>
+                            </div>
+                            <a href="/pipe-calculator"
+                                class="bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs px-4 py-2 rounded-xl shadow-sm transition">
+                                Pipe Spec Calculator
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -528,7 +539,7 @@
                                         <%= spec.classType || 'PN 6 / PN 10' %>
                                     </td>
                                     <td class="py-4 px-6 border-r border-slate-100 text-[#0284c7] font-bold">
-                                        <%= spec.workingPressure || '2.5 - 16 kg/cm²' %>
+                                        <%= spec.workingPressure || 'PN 2.5 – PN 10' %>
                                     </td>
                                     <td
                                         class="py-4 px-6 border-r border-slate-100 font-mono text-xs font-semibold text-slate-800">
@@ -727,8 +738,7 @@
                                     <h4 class="text-lg font-black text-slate-900 mb-2">Raw Material Verification
                                     </h4>
                                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                                        Tier-1 PE resin (IOCL · GAIL · Reliance) verified & matched to supplier
-                                        MTC before production.
+                                        Prime PE resin verified &amp; matched to supplier MTC before production.
                                     </p>
                                 </div>
 
@@ -1038,14 +1048,14 @@
                                     <% if (product.galleryImages[0]) { %>
                                         <div
                                             class="h-64 rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-                                            <img src="<%= product.galleryImages[0] %>" alt="HDPE Gallery 1"
+                                            <img src="<%= product.galleryImages[0] %>" alt="HDPE Pipe Extrusion and Yard Inventory"
                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                         </div>
                                         <% } %>
                                             <% if (product.galleryImages[1]) { %>
                                                 <div
                                                     class="h-64 rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-                                                    <img src="<%= product.galleryImages[1] %>" alt="HDPE Gallery 2"
+                                                    <img src="<%= product.galleryImages[1] %>" alt="Solanki HDPE Pipes Field Installation"
                                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                                 </div>
                                                 <% } %>
@@ -1053,7 +1063,7 @@
                                                         <div
                                                             class="h-64 rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
                                                             <img src="<%= product.galleryImages[2] %>"
-                                                                alt="HDPE Gallery 3"
+                                                                alt="HDPE Pipeline Supply for Infrastructure"
                                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                                         </div>
                                                         <% } %>
