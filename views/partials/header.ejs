@@ -5,7 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Poppins', 'sans-serif'],
+                        mono: ['Poppins', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        extrabold: '700',
+                        black: '700',
+                    }
+                }
+            }
+        };
+    </script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="<%= (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.headerLogo) ? siteSettings.headerLogo : '/images/blacklogo.png' %>">
     <title>
@@ -61,13 +80,22 @@
     }
     </script>
     <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
         }
 
         .navbar-text {
             font-weight: 600;
-            font-size: 12px;
+            font-size: 13px;
             line-height: 24px;
             color: #000000;
         }
@@ -144,6 +172,7 @@
                         Water Pipe</a>
                     <a href="/sprinkler" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium text-xs">Sprinkler
                         Pipe</a>
+                    <a href="https://dwc.solankipipes.com" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium text-xs">DWC Pipe</a>
                     <a href="/pipe-calculator" class="block px-4 py-3 text-blue-700 hover:bg-blue-50 font-semibold text-xs border-t border-gray-100">HDPE Pipe Calculator</a>
                 </div>
             </div>
@@ -197,6 +226,7 @@
                         <a href="/hdpe" class="text-xs font-semibold text-gray-600 hover:text-blue-600">HDPE Water
                             Pipe</a>
                         <a href="/sprinkler" class="text-xs font-semibold text-gray-600 hover:text-blue-600">Sprinkler Pipe</a>
+                        <a href="https://dwc.solankipipes.com" class="text-xs font-semibold text-gray-600 hover:text-blue-600">DWC Pipe</a>
                         <a href="/pipe-calculator" class="text-xs font-bold text-blue-700 hover:text-blue-800">HDPE Pipe Calculator</a>
                     </div>
                 </div>

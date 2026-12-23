@@ -2899,7 +2899,7 @@ app.post('/admin/pages/downloads', upload.any(), async (req, res) => {
                 }
                 documents.push({
                     id: String(i + 1),
-                    icon: req.body[`docIcon_${i}`] || '📄',
+                    icon: req.body[`docIcon_${i}`] || 'document',
                     title: req.body[`docTitle_${i}`],
                     description: req.body[`docDesc_${i}`] || '',
                     fileUrl

@@ -271,7 +271,7 @@
             div.innerHTML = `
             <input type="text" name="specSizes" value="${size}" placeholder="e.g. 250 mm OD HDPE Pipes" class="w-full sm:w-1/2 border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-blue-500 bg-white">
             <input type="text" name="specRatings" value="${rating}" placeholder="e.g. PE 80 • PN 4 rating" class="w-full sm:w-1/2 border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-blue-500 bg-white">
-            <button type="button" onclick="this.closest('.spec-row').remove()" class="text-rose-600 hover:text-rose-800 text-xs px-2 self-end sm:self-auto mt-1 sm:mt-0 font-bold shrink-0">✖ Remove</button>
+            <button type="button" onclick="this.closest('.spec-row').remove()" class="inline-flex items-center gap-1 text-rose-600 hover:text-rose-800 text-xs px-2 self-end sm:self-auto mt-1 sm:mt-0 font-bold shrink-0"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg> Remove</button>
         `;
             specsContainer.appendChild(div);
         }
@@ -281,7 +281,7 @@
             div.className = 'flex items-center gap-3 step-row';
             div.innerHTML = `
             <input type="text" name="executionSteps" value="${text}" placeholder="e.g. Laying and jointing were executed according to specs..." class="flex-grow border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-blue-500">
-            <button type="button" onclick="this.closest('.step-row').remove()" class="text-rose-600 hover:text-rose-800 text-sm px-2 font-bold shrink-0">✖</button>
+            <button type="button" onclick="this.closest('.step-row').remove()" class="inline-flex items-center justify-center text-rose-600 hover:text-rose-800 p-1.5 font-bold shrink-0" aria-label="Remove step"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
         `;
             stepsContainer.appendChild(div);
         }
@@ -298,7 +298,7 @@
                     <option value="/images/shriramlab.png" ${logo === '/images/shriramlab.png' ? 'selected' : ''}>Shri Ram Lab Logo</option>
                 </select>
             </div>
-            <button type="button" onclick="this.closest('.inspection-row').remove()" class="text-rose-600 hover:text-rose-800 text-xs px-2 font-bold self-end md:self-auto mt-2 md:mt-0 shrink-0">✖ Remove</button>
+            <button type="button" onclick="this.closest('.inspection-row').remove()" class="inline-flex items-center gap-1 text-rose-600 hover:text-rose-800 text-xs px-2 font-bold self-end md:self-auto mt-2 md:mt-0 shrink-0"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg> Remove</button>
         `;
             inspectionsContainer.appendChild(div);
         }

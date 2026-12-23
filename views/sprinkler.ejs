@@ -1,13 +1,7 @@
 <%- include('partials/header') %>
 <% const isHi = (typeof lang !== 'undefined' && lang === 'hi'); %>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <div class="font-['Inter',sans-serif] bg-[#f8fafc] text-slate-800 antialiased overflow-hidden pb-16">
+    <div class="font-['Poppins',sans-serif] bg-[#f8fafc] text-slate-800 antialiased overflow-hidden pb-16">
 
         <!-- ========================================== -->
         <!-- 1. HERO SECTION -->
@@ -169,15 +163,15 @@
         <!-- 2. FARMER DIRECT-FROM-FACTORY & 5-YEAR GUARANTEE -->
         <!-- ========================================== -->
         <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-12">
-            <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-emerald-700/60 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="bg-gradient-to-r from-emerald-50 via-teal-50/80 to-white rounded-3xl p-6 sm:p-10 text-slate-900 shadow-sm border border-emerald-200/80 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 space-y-3">
-                    <span class="inline-block text-[11px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-600/40">
+                    <span class="inline-block text-[11px] font-black uppercase tracking-widest text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-200">
                         <%= isHi ? 'किसान विशेष · सीधे फैक्ट्री से' : 'Farmer Direct Supply · Fatehabad Plant' %>
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
                         <%= isHi ? '5 साल की गारंटी और सीधे फैक्ट्री से सप्लाई' : '5-Year Guarantee with Direct-from-Factory Supply' %>
                     </h2>
-                    <p class="text-sm text-emerald-100 leading-relaxed max-w-2xl">
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
                         <%= isHi
                             ? 'बिना किसी बिचौलिए के फतेहाबाद फैक्ट्री से सीधे खेत तक IS 17425:2020 (Class 2 · 0.32 MPa) स्प्रिंकलर पाइप। हर पाइप पर बैच कोड, साइज और ब्रांड प्रिंटिंग के साथ 5 साल की मैन्युफैक्चरिंग गारंटी।'
                             : 'Order IS 17425:2020 (Class 2 · 0.32 MPa) quick-coupled sprinkler pipes directly from our Fatehabad manufacturing plant with full batch traceability and a 5-year manufacturing guarantee.' %>
@@ -185,11 +179,11 @@
                 </div>
                 <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
                     <a href="https://wa.me/919812877822" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
+                        class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition">
                         <span><%= isHi ? 'व्हाट्सएप किसान लाइन: 98128-77822' : 'WhatsApp Farmer Line: 98128-77822' %></span>
                     </a>
                     <a href="tel:+919812877822"
-                        class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs px-6 py-3 rounded-xl transition">
+                        class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs px-6 py-3 rounded-xl transition">
                         <span><%= isHi ? 'कॉल करें: 98128-77822' : 'Call Farmer Line: 98128-77822' %></span>
                     </a>
                 </div>
@@ -446,7 +440,7 @@
                 <!-- Card 1 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/sp_img1.jpeg" alt="High-Speed HDPE Extrusion"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -459,7 +453,7 @@
                 <!-- Card 2 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/sp_pipesimg.jpeg" alt="Precision Coupler Fusion"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -472,7 +466,7 @@
                 <!-- Card 3 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="300">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/pipe_deployment.jpeg" alt="Field Deployment & Stacking"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -709,19 +703,19 @@
         <!-- ========================================== -->
         <% if (typeof product !== 'undefined' && product && (product.tagline || product.bannerImage)) { %>
         <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8" data-aos="fade-up">
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900 via-sky-900 to-slate-900 text-white shadow-xl min-h-[200px] flex items-center p-8 sm:p-12">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-50 via-blue-50 to-white text-slate-900 shadow-sm border border-sky-200/80 min-h-[200px] flex items-center p-8 sm:p-12">
                 <% if (product.bannerImage) { %>
-                <img src="<%= product.bannerImage %>" alt="<%= product.tagline || product.name %>" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                <img src="<%= product.bannerImage %>" alt="<%= product.tagline || product.name %>" class="absolute inset-0 w-full h-full object-cover opacity-15">
                 <% } %>
-                <div class="absolute inset-0 bg-gradient-to-r from-blue-950/85 via-blue-900/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-sky-50/80 to-transparent"></div>
                 <div class="relative z-10 max-w-3xl">
-                    <span class="text-xs font-black tracking-widest text-[#38BDF8] uppercase mb-2 block">
+                    <span class="text-xs font-black tracking-widest text-[#0284c7] uppercase mb-2 block">
                         <%= product.badge || product.name || 'Solanki Sprinkler Pipes' %>
                     </span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-3">
                         “<%= product.tagline || 'Better pipe, Better life' %>”
                     </h2>
-                    <p class="text-xs sm:text-sm text-blue-100 max-w-xl">
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-xl">
                         <%= product.shortDescription || product.heroSubtitle || 'Precision water distribution and quick-coupling convenience engineered for maximum agricultural yield.' %>
                     </p>
                 </div>
@@ -1107,7 +1101,7 @@
                         <p class="text-xs text-slate-600 mb-4 leading-relaxed"><%= product.videoDescription %></p>
                         <% } %>
                     </div>
-                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
                         <% if (product.videoFile) { %>
                             <video src="<%= product.videoFile %>" controls class="w-full h-full object-cover"></video>
                         <% } else if (product.videoUrl) { %>
@@ -1136,7 +1130,7 @@
                         <p class="text-xs text-slate-600 mb-4 leading-relaxed"><%= product.animationSubtitle %></p>
                         <% } %>
                     </div>
-                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-sky-950 to-blue-900 flex items-center justify-center p-4">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50 to-slate-100 border border-sky-200/70 flex items-center justify-center p-4">
                         <% if (product.animationFile) { %>
                             <% if (product.animationFile.endsWith('.mp4') || product.animationFile.endsWith('.webm')) { %>
                                 <video src="<%= product.animationFile %>" autoplay loop muted playsinline class="w-full h-full object-contain"></video>
@@ -1146,14 +1140,14 @@
                         <% } else if (product.animationUrl) { %>
                             <img src="<%= product.animationUrl %>" alt="<%= product.animationTitle %>" class="w-full h-full object-contain">
                         <% } else { %>
-                            <div class="text-center p-6 text-white">
-                                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center animate-pulse">
+                            <div class="text-center p-6 text-slate-800">
+                                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-sky-100 text-[#0284c7] flex items-center justify-center animate-pulse">
                                     <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                                     </svg>
                                 </div>
-                                <h4 class="text-base font-bold text-white mb-1"><%= product.animationTitle || 'Quick-Coupling Technology' %></h4>
-                                <p class="text-xs text-sky-200 max-w-sm"><%= product.animationSubtitle || 'Tool-free latching and self-energized elastomeric gasket seal under operating pressure.' %></p>
+                                <h4 class="text-base font-bold text-slate-900 mb-1"><%= product.animationTitle || 'Quick-Coupling Technology' %></h4>
+                                <p class="text-xs text-slate-600 max-w-sm"><%= product.animationSubtitle || 'Tool-free latching and self-energized elastomeric gasket seal under operating pressure.' %></p>
                             </div>
                         <% } %>
                     </div>

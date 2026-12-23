@@ -5,9 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Poppins', 'sans-serif'],
+                        mono: ['Poppins', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        extrabold: '700',
+                        black: '700',
+                    }
+                }
+            }
+        };
+    </script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        html { zoom: 0.9; font-size: 16px; }
+        body { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; }
+        button, input, select, textarea { font-family: inherit; }
         .login-bg {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
             min-height: 100vh;

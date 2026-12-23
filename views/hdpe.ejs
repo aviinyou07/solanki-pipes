@@ -1,12 +1,6 @@
 <%- include('partials/header') %>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <div class="font-['Inter',sans-serif] bg-[#f8fafc] text-slate-800 antialiased overflow-hidden pb-16">
+    <div class="font-['Poppins',sans-serif] bg-[#f8fafc] text-slate-800 antialiased overflow-hidden pb-16">
 
         <!-- ========================================== -->
         <!-- 1. HERO SECTION -->
@@ -427,7 +421,7 @@
                 <!-- Extrusion Line 1 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/sp_img1.jpeg" alt="Extrusion Line 1"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -440,7 +434,7 @@
                 <!-- Extrusion Line 2 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/sp_img2.jpeg" alt="Extrusion Line 2"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -453,7 +447,7 @@
                 <!-- Extrusion Line 3 -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md transition-shadow"
                     data-aos="fade-up" data-aos-delay="300">
-                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                    <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                         <img src="/images/sp_img3.jpeg" alt="Extrusion Line 3"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95">
                         <div
@@ -676,19 +670,19 @@
                     <!-- ========================================== -->
                     <% if (typeof product !== 'undefined' && product && (product.tagline || product.bannerImage)) { %>
                     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8" data-aos="fade-up">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900 via-sky-900 to-slate-900 text-white shadow-xl min-h-[200px] flex items-center p-8 sm:p-12">
+                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-50 via-blue-50 to-white text-slate-900 shadow-sm border border-sky-200/80 min-h-[200px] flex items-center p-8 sm:p-12">
                             <% if (product.bannerImage) { %>
-                            <img src="<%= product.bannerImage %>" alt="<%= product.tagline || product.name %>" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                            <img src="<%= product.bannerImage %>" alt="<%= product.tagline || product.name %>" class="absolute inset-0 w-full h-full object-cover opacity-15">
                             <% } %>
-                            <div class="absolute inset-0 bg-gradient-to-r from-blue-950/85 via-blue-900/60 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-sky-50/80 to-transparent"></div>
                             <div class="relative z-10 max-w-3xl">
-                                <span class="text-xs font-black tracking-widest text-[#38BDF8] uppercase mb-2 block">
+                                <span class="text-xs font-black tracking-widest text-[#0284c7] uppercase mb-2 block">
                                     <%= product.badge || product.name || 'Solanki Pipes' %>
                                 </span>
-                                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
+                                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-3">
                                     “<%= product.tagline || 'Better pipe, Better life' %>”
                                 </h2>
-                                <p class="text-xs sm:text-sm text-blue-100 max-w-xl">
+                                <p class="text-xs sm:text-sm text-slate-600 max-w-xl">
                                     <%= product.shortDescription || product.heroSubtitle || 'Engineered with certified virgin polymers and precision extrusion for lasting performance.' %>
                                 </p>
                             </div>
@@ -972,7 +966,7 @@
                                         <p class="text-xs text-slate-600 mb-4 leading-relaxed"><%= product.videoDescription %></p>
                                         <% } %>
                                     </div>
-                                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
+                                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
                                         <% if (product.videoFile) { %>
                                             <video src="<%= product.videoFile %>" controls class="w-full h-full object-cover"></video>
                                         <% } else if (product.videoUrl) { %>
@@ -1001,7 +995,7 @@
                                         <p class="text-xs text-slate-600 mb-4 leading-relaxed"><%= product.animationSubtitle %></p>
                                         <% } %>
                                     </div>
-                                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-sky-950 to-blue-900 flex items-center justify-center p-4">
+                                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50 to-slate-100 border border-sky-200/70 flex items-center justify-center p-4">
                                         <% if (product.animationFile) { %>
                                             <% if (product.animationFile.endsWith('.mp4') || product.animationFile.endsWith('.webm')) { %>
                                                 <video src="<%= product.animationFile %>" autoplay loop muted playsinline class="w-full h-full object-contain"></video>
@@ -1011,14 +1005,14 @@
                                         <% } else if (product.animationUrl) { %>
                                             <img src="<%= product.animationUrl %>" alt="<%= product.animationTitle %>" class="w-full h-full object-contain">
                                         <% } else { %>
-                                            <div class="text-center p-6 text-white">
-                                                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center animate-pulse">
+                                            <div class="text-center p-6 text-slate-800">
+                                                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-sky-100 text-[#0284c7] flex items-center justify-center animate-pulse">
                                                     <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                                                     </svg>
                                                 </div>
-                                                <h4 class="text-base font-bold text-white mb-1"><%= product.animationTitle || 'Engineered Flow Dynamics' %></h4>
-                                                <p class="text-xs text-sky-200 max-w-sm"><%= product.animationSubtitle || 'High resistance to slow crack growth for long, reliable service' %></p>
+                                                <h4 class="text-base font-bold text-slate-900 mb-1"><%= product.animationTitle || 'Engineered Flow Dynamics' %></h4>
+                                                <p class="text-xs text-slate-600 max-w-sm"><%= product.animationSubtitle || 'High resistance to slow crack growth for long, reliable service' %></p>
                                             </div>
                                         <% } %>
                                     </div>
